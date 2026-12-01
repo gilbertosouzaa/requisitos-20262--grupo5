@@ -18,6 +18,11 @@
     <article class="questao-main" id="artigo-questao" data-questao-id="{{ questao.id }}" data-tipo="{{ questao.tipo }}" data-autenticado="{{ 'true' if current_user.is_authenticated else 'false' }}">
       <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
         <h1 style="margin: 0; font-size: 1.75rem;">{{ questao.titulo_exibicao }}</h1>
+        {% if questao.origem == 'inep' %}
+          <span class="tag tag-oficial">Oficial INEP {{ questao.ano }}</span>
+        {% elif questao.origem == 'ficticia' %}
+          <span class="tag tag-exemplo">Exemplo</span>
+        {% endif %}
         {% if questao.anulada %}
           <span class="tag tag-anulada">Anulada pelo INEP</span>
         {% endif %}

@@ -58,18 +58,22 @@ def filtrar_questoes_query(args, usuario=None):
     componente = args.get('componente', 'todos')
     areas = args.getlist('area')
     tipos = args.getlist('tipo')
+    origens = [o for o in args.getlist('origem') if o in ('inep', 'manual', 'ficticia')]
     situacoes = args.getlist('situacao') if (usuario and usuario.is_authenticated) else []
     busca = args.get('q', '').strip()
-    ordem = args.get('ordem', 'recentes')
+    ordem = args.get('ordem', 'oficiais')
 
     query = Questao.query
+    mostrando_fg_automatico = False
 
     # Filtro Curso:
     # Formação Geral é comum a todos os cursos numa mesma edição do ENADE.
     # Se curso_id foi especificado:
     # - Se o curso possui questões específicas cadastradas: traz questões de Formação Geral OU do Componente Específico desse curso.
-    # - Se o curso NÃO possui questões específicas cadastradas e componente != 'formacao_geral': filtra por curso_id (resultando em 0 questões),
-    #   exibindo o estado vazio com orientação e botão 'Ver Formação Geral'.
+    # - Se o curso NÃO possui questões específicas cadastradas:
+    #   * se curso_param não foi passado explicitamente (veio do padrão do usuário) e componente != 'especifico':
+    #     mostra Formação Geral de todas as edições com aviso.
+    #   * caso contrário: filtra por curso_id (resultando em 0 questões), exibindo o estado vazio.
     if curso_id:
         tem_especifico = (Questao.query.filter_by(curso_id=curso_id, componente='especifico').first() is not None)
         if componente == 'formacao_geral':
@@ -84,6 +88,9 @@ def filtrar_questoes_query(args, usuario=None):
                         Questao.curso_id == curso_id
                     )
                 )
+            elif curso_param is None:
+                query = query.filter(Questao.componente == 'formacao_geral')
+                mostrando_fg_automatico = True
             else:
                 query = query.filter(Questao.curso_id == curso_id)
     else:
@@ -101,6 +108,10 @@ def filtrar_questoes_query(args, usuario=None):
     # Filtro Tipo
     if tipos:
         query = query.filter(Questao.tipo.in_(tipos))
+
+    # Filtro Origem
+    if origens:
+        query = query.filter(Questao.origem.in_(origens))
 
     # Filtro Busca por texto
     if busca:
@@ -131,8 +142,25 @@ def filtrar_questoes_query(args, usuario=None):
     # Ordenação
     if ordem == 'numero':
         query = query.order_by(Questao.numero.asc(), Questao.ano.desc())
-    else:
+    elif ordem == 'recentes':
         query = query.order_by(Questao.ano.desc(), Questao.numero.asc())
+    else:
+        prioridade_origem = db.case(
+            (Questao.origem == 'inep', 0),
+            (Questao.origem == 'manual', 1),
+            else_=2
+        )
+        prioridade_comp = db.case(
+            (Questao.componente == 'formacao_geral', 0),
+            else_=1
+        )
+        query = query.order_by(
+            prioridade_origem.asc(),
+            Questao.ano.desc(),
+            Questao.curso_id.asc(),
+            prioridade_comp.asc(),
+            Questao.numero.asc()
+        )
 
     return query, {
         'curso_id': curso_id,
@@ -140,9 +168,11 @@ def filtrar_questoes_query(args, usuario=None):
         'componente': componente,
         'areas': areas,
         'tipos': tipos,
+        'origens': origens,
         'situacoes': situacoes,
         'busca': busca,
-        'ordem': ordem
+        'ordem': ordem,
+        'mostrando_fg_automatico': mostrando_fg_automatico,
     }
 
 
@@ -188,6 +218,8 @@ def inicio():
             'url': ult['url'],
         }
 
+    total_oficiais = Questao.query.filter_by(origem='inep').count()
+
     return render_template(
         'main/inicio.html',
         ativo='inicio',
@@ -195,7 +227,8 @@ def inicio():
         tem_desempenho=tem_desempenho,
         desempenho=desempenho_data,
         tendencia=tendencia,
-        ultimo_simulado=ultimo_simulado
+        ultimo_simulado=ultimo_simulado,
+        total_oficiais=total_oficiais
     )
 
 
@@ -254,12 +287,27 @@ def questoes():
         filtros_ativos.append(ar)
     for tp in filtros['tipos']:
         filtros_ativos.append('Objetiva' if tp == 'objetiva' else 'Discursiva')
+    origem_labels = {'inep': 'Oficial INEP', 'manual': 'Cadastrada pela coordenação', 'ficticia': 'Fictícia/exemplo'}
+    for orig in filtros['origens']:
+        filtros_ativos.append(origem_labels.get(orig, orig))
     for sit in filtros['situacoes']:
         filtros_ativos.append('Não respondidas' if sit == 'nao_respondidas' else 'Errei')
     if filtros['busca']:
         filtros_ativos.append(f'"{filtros["busca"]}"')
 
     resumo_filtros = " · ".join(filtros_ativos) if filtros_ativos else ""
+
+    # Resumo dinâmico das questões oficiais disponíveis (B4)
+    total_oficiais = Questao.query.filter_by(origem='inep').count()
+    edicoes_rows = (
+        db.session.query(Questao.ano, Curso.id, Curso.nome)
+        .join(Curso, Questao.curso_id == Curso.id)
+        .filter(Questao.origem == 'inep')
+        .distinct()
+        .order_by(Questao.ano.desc(), Curso.nome.asc())
+        .all()
+    )
+    edicoes_oficiais = [{'ano': r[0], 'curso_id': r[1], 'curso_nome': r[2]} for r in edicoes_rows]
 
     # Estado vazio customizado (item 4 do requisito):
     # Quando o filtro de curso não tiver nenhuma questão cadastrada
@@ -281,7 +329,9 @@ def questoes():
         paginacao=paginacao,
         questoes=paginacao.items,
         status_map=status_map,
-        resumo_filtros=resumo_filtros
+        resumo_filtros=resumo_filtros,
+        total_oficiais=total_oficiais,
+        edicoes_oficiais=edicoes_oficiais
     )
 
 

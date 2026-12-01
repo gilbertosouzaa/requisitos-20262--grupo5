@@ -16,9 +16,17 @@
   <header style="margin-bottom: 24px;">
     <h1 style="font-size: 1.75rem; margin: 0 0 6px;">Importação de questões via CSV</h1>
     <p class="text-muted" style="margin: 0; font-size: 0.95rem;">
-      Carregue um arquivo CSV estruturado contendo as questões de uma edição do ENADE. A validação é integral e atômica.
+      Carregue um arquivo CSV ou pacote ZIP estruturado contendo as questões de uma edição do ENADE. A validação é integral e atômica.
     </p>
   </header>
+
+  {% if modo_vercel %}
+    <div class="alert-box" role="note" style="margin-bottom: 20px; border: 1.5px solid #f29900; background: #fef7e0;">
+      <div>
+        Na demo, questões importadas ficam disponíveis apenas até o próximo reinício do servidor.
+      </div>
+    </div>
+  {% endif %}
 
   <!-- Flash Messages -->
   {% with messages = get_flashed_messages(with_categories=true) %}

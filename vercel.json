@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "python scripts/copiar_static.py",
+  "functions": {
+    "index.py": {
+      "excludeFiles": "{tests/**,prototipo/**,.agent/**,Claude outputs/**,dados/enade/**/figuras/**,dados/enade/**/*.csv}"
+    }
+  }
+}

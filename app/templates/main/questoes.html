@@ -6,9 +6,21 @@
 
 {% block content %}
 <div class="container" style="padding-top: 32px; padding-bottom: 60px;">
-  <h1 style="margin: 0 0 20px; font-size: 1.85rem;">Banco de quest&otilde;es</h1>
+  <h1 style="margin: 0 0 12px; font-size: 1.85rem;">Banco de quest&otilde;es</h1>
 
-  {% set qtd_filtros = (filtros.anos|length) + (filtros.areas|length) + (filtros.tipos|length) + (filtros.situacoes|length) + (1 if filtros.componente != 'todos' else 0) + (1 if curso_selecionado else 0) %}
+  {% if total_oficiais > 0 %}
+    <div class="oficial-summary-banner">
+      <strong>{{ total_oficiais }} questões oficiais do ENADE disponíveis</strong>
+      {% if edicoes_oficiais %}
+        —
+        {% for ed in edicoes_oficiais %}
+          <a href="{{ url_for('main.questoes', ano=ed.ano, curso=ed.curso_id, origem='inep') }}">{{ ed.ano }} {{ ed.curso_nome }}</a>{% if not loop.last %}, {% endif %}
+        {% endfor %}
+      {% endif %}
+    </div>
+  {% endif %}
+
+  {% set qtd_filtros = (filtros.anos|length) + (filtros.areas|length) + (filtros.tipos|length) + (filtros.origens|length) + (filtros.situacoes|length) + (1 if filtros.componente != 'todos' else 0) + (1 if curso_selecionado else 0) %}
   <div class="mobile-filter-trigger-wrap">
     <button type="button"
             class="btn btn-secondary mobile-filter-btn"
@@ -101,6 +113,23 @@
           </label>
         </fieldset>
 
+        <!-- Origem -->
+        <fieldset class="filter-fieldset" style="margin-bottom: 14px;">
+          <legend class="filter-legend">Origem</legend>
+          <label class="filter-opt">
+            <input type="checkbox" name="origem" value="inep" {% if 'inep' in filtros.origens %}checked{% endif %}>
+            <span>Oficial INEP</span>
+          </label>
+          <label class="filter-opt">
+            <input type="checkbox" name="origem" value="manual" {% if 'manual' in filtros.origens %}checked{% endif %}>
+            <span>Cadastrada pela coordena&ccedil;&atilde;o</span>
+          </label>
+          <label class="filter-opt">
+            <input type="checkbox" name="origem" value="ficticia" {% if 'ficticia' in filtros.origens %}checked{% endif %}>
+            <span>Fict&iacute;cia/exemplo</span>
+          </label>
+        </fieldset>
+
         <!-- Situação (somente para usuário logado) -->
         {% if current_user.is_authenticated %}
           <fieldset class="filter-fieldset" style="margin-bottom: 16px;">
@@ -141,6 +170,7 @@
         <input type="hidden" name="componente" value="{{ filtros.componente }}">
         {% for ar in filtros.areas %}<input type="hidden" name="area" value="{{ ar }}">{% endfor %}
         {% for tp in filtros.tipos %}<input type="hidden" name="tipo" value="{{ tp }}">{% endfor %}
+        {% for orig in filtros.origens %}<input type="hidden" name="origem" value="{{ orig }}">{% endfor %}
         {% for sit in filtros.situacoes %}<input type="hidden" name="situacao" value="{{ sit }}">{% endfor %}
 
         <div style="flex: 1 1 260px;">
@@ -151,11 +181,21 @@
         <div style="display: flex; align-items: center; gap: 8px;">
           <label for="ordem" class="text-muted" style="font-size: 0.875rem; white-space: nowrap;">Ordenar</label>
           <select class="form-control" id="ordem" name="ordem" onchange="this.form.submit()" style="min-height: 42px; width: 180px; font-size: 0.9rem;">
+            <option value="oficiais" {% if filtros.ordem == 'oficiais' %}selected{% endif %}>Oficiais primeiro</option>
             <option value="recentes" {% if filtros.ordem == 'recentes' %}selected{% endif %}>Mais recentes</option>
             <option value="numero" {% if filtros.ordem == 'numero' %}selected{% endif %}>N&uacute;mero da quest&atilde;o</option>
           </select>
         </div>
       </form>
+
+      {% if filtros.mostrando_fg_automatico and curso_selecionado %}
+        <div class="alert-box" role="status">
+          <div>
+            Ainda não há questões específicas de <strong>{{ curso_selecionado.nome }}</strong>. Mostrando Formação Geral, comum a todos os cursos.
+            <a href="{{ url_for('main.questoes', curso='todos') }}" style="margin-left: 8px; font-weight: 600;">Ver todas as questões</a>
+          </div>
+        </div>
+      {% endif %}
 
       <!-- Resumo de Filtros -->
       <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; font-size: 0.95rem;">
@@ -172,6 +212,11 @@
             <a class="question-item" href="{{ url_for('main.detalhe_questao', id=q.id, **request.args) }}">
               <div class="question-item-header">
                 <span class="question-num">{{ q.titulo_exibicao }}</span>
+                {% if q.origem == 'inep' %}
+                  <span class="tag tag-oficial">Oficial INEP {{ q.ano }}</span>
+                {% elif q.origem == 'ficticia' %}
+                  <span class="tag tag-exemplo">Exemplo</span>
+                {% endif %}
                 <span class="tag">{{ q.ano }}</span>
                 <span class="tag">{% if q.componente == 'formacao_geral' %}Formação Geral{% else %}Específico{% endif %}</span>
                 <span class="tag">{{ q.area }}</span>

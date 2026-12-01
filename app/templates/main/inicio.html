@@ -79,6 +79,22 @@
       </a>
     </section>
 
+    <!-- Card: Questões oficiais ENADE -->
+    <section class="card" style="display: flex; flex-direction: column; gap: 12px;">
+      <div class="card-icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+        </svg>
+      </div>
+      <h2 style="margin: 0; font-size: 1.35rem;">Questões oficiais ENADE</h2>
+      <p class="text-muted" style="margin: 0; flex: 1; line-height: 1.5;">
+        <strong>{{ total_oficiais }}</strong> questões oficiais de provas aplicadas pelo INEP disponíveis para prática.
+      </p>
+      <a class="btn btn-primary" href="{{ url_for('main.questoes', origem='inep') }}" style="align-self: flex-start; margin-top: 8px;">
+        Praticar questões oficiais
+      </a>
+    </section>
+
     <!-- Card 3: Seu desempenho (RN08 e RN03) -->
     <section class="card" style="display: flex; flex-direction: column; gap: 12px;">
       <div style="display: flex; justify-content: space-between; align-items: baseline;">

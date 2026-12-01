@@ -277,6 +277,31 @@ O comando `flask seed` cadastra automaticamente as seguintes contas para testes:
    - **Formatação no enunciado/alternativas:** use blocos entre ```` ``` ```` para código, linhas com ` | ` para tabelas e `[FIGURA 1: descrição]` para posicionar imagens.
    - **ZIP com imagens:** compacte o `.csv` na raiz junto com uma pasta `figuras/` contendo os arquivos `.png`/`.jpg` (máx. 2 MB por imagem e 30 MB no total) listados na coluna `imagem` separados por `;`.
 3. **Importar pela interface:** acesse `/admin/questoes/importar`, envie o `.csv` ou `.zip`, confira as miniaturas/avisos na prévia e clique em **Confirmar importação**.
+4. **Carregar pacotes oficiais versionados (CLI):**
+   - Os pacotes oficiais extraídos ficam em `dados/enade/<ano>_<curso>/*_importacao.zip`.
+   - Para importar todos de forma idempotente no banco local:
+     ```bash
+     flask --app app carregar-oficiais
+     ```
+   - Para adicionar uma nova prova oficial no futuro, coloque o novo `*_importacao.zip` em `dados/enade/<ano>_<curso>/` e regenere o banco da demonstração com:
+     ```bash
+     flask --app app build-demo-db
+     ```
+
+---
+
+## ☁️ Deploy no Vercel (Modo Demonstração)
+
+O projeto está configurado para rodar como **demo** no Vercel (Python runtime, Flask zero-config via `index.py` e `vercel.json`):
+
+- **Pré-carga automática:** na inicialização (*cold start*) em ambiente Vercel (`VERCEL` definida), se `/tmp/instance/enade.db` ainda não existir, a aplicação copia `demo/instance/` (banco pré-populado com os usuários de teste e as provas oficiais do ENADE, sem questões fictícias, além das figuras em `uploads/`).
+- **Arquivos estáticos:** o comando de build (`python scripts/copiar_static.py`) copia `app/static/` para `public/static/` durante o deploy.
+- **Variável de ambiente obrigatória:** configure `SECRET_KEY` no painel do Vercel (Project Settings → Environment Variables), por exemplo gerando uma chave com:
+  ```bash
+  python -c "import secrets; print(secrets.token_hex(32))"
+  ```
+- **Limitações da demo:** como o SQLite roda em `/tmp/instance`, alterações feitas pela interface (novas respostas, simulados ou importações) permanecem disponíveis até o próximo reinício do servidor *serverless*.
+- **Atualizando as provas da demo:** ao adicionar novos pacotes em `dados/enade/<ano>_<curso>/`, execute `flask --app app build-demo-db` e faça commit da pasta `demo/instance/`.
 
 ---
 

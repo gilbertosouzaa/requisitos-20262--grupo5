@@ -832,3 +832,141 @@ def seed_historico_command(email):
     """Popula ~7 semanas de respostas e 5 simulados finalizados para demonstração."""
     db.create_all()
     seed_historico_usuario(email)
+
+
+def carregar_oficiais(pasta_uploads=None, base_dir=None) -> dict:
+    """Importa de forma idempotente todos os ZIPs oficiais em dados/enade/*/*_importacao.zip."""
+    import glob
+    import os
+    import shutil
+    import tempfile
+    from flask import current_app
+    from app.services.importacao import validar_arquivo, gravar_importacao
+
+    root = base_dir or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    padrao = os.path.join(root, "dados", "enade", "*", "*_importacao.zip")
+    zips = sorted(glob.glob(padrao))
+    uploads_dir = pasta_uploads or os.path.join(current_app.instance_path, "uploads")
+    os.makedirs(uploads_dir, exist_ok=True)
+
+    total_validas = 0
+    total_ignoradas = 0
+    total_erros = 0
+    total_imagens = 0
+
+    for zip_path in zips:
+        nome = os.path.basename(zip_path)
+        tmp_dir = tempfile.mkdtemp(prefix="enade_oficial_")
+        try:
+            res = validar_arquivo(zip_path, nome, tmp_dir, ignorar_duplicadas=True)
+            validas = len(res["questoes_validas"])
+            ignoradas = len(res["avisos_ignoradas"])
+            erros = len(res["erros_linhas"])
+            imgs = 0
+            if res["ok"] and validas > 0:
+                grav = gravar_importacao(res["questoes_validas"], tmp_dir, uploads_dir)
+                imgs = grav["imagens"]
+
+            total_validas += validas
+            total_ignoradas += ignoradas
+            total_erros += erros
+            total_imagens += imgs
+
+            rel = os.path.relpath(zip_path, root).replace("\\", "/")
+            click.echo(
+                f"{rel}: {validas} válida(s)/importada(s), {ignoradas} ignorada(s), "
+                f"{erros} erro(s), {imgs} imagem(ns)."
+            )
+            if res.get("flash_erro"):
+                click.echo(f"  Erro: {res['flash_erro']}")
+        finally:
+            shutil.rmtree(tmp_dir, ignore_errors=True)
+
+    click.echo(
+        f"Total carregar-oficiais: {total_validas} importada(s), {total_ignoradas} ignorada(s), "
+        f"{total_erros} erro(s), {total_imagens} imagem(ns)."
+    )
+    return {
+        "arquivos": len(zips),
+        "importadas": total_validas,
+        "ignoradas": total_ignoradas,
+        "erros": total_erros,
+        "imagens": total_imagens,
+    }
+
+
+@click.command("carregar-oficiais")
+@with_appcontext
+def carregar_oficiais_command():
+    """Importa questões oficiais ENADE de dados/enade/*/*_importacao.zip."""
+    db.create_all()
+    carregar_oficiais()
+
+
+def build_demo_db(demo_instance_dir=None, base_dir=None) -> dict:
+    """Recria demo/instance/ com enade.db (sem fictícias) e uploads/ para o deploy demo."""
+    import os
+    import shutil
+    from flask import current_app
+    from sqlalchemy import func
+    from config import Config
+    from app import create_app
+
+    root = base_dir or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    target_dir = demo_instance_dir or os.path.join(root, "demo", "instance")
+    if os.path.exists(target_dir):
+        shutil.rmtree(target_dir)
+    os.makedirs(target_dir, exist_ok=True)
+
+    uploads_dir = os.path.join(target_dir, "uploads")
+    os.makedirs(uploads_dir, exist_ok=True)
+    db_path = os.path.join(target_dir, "enade.db")
+
+    class DemoBuildConfig(Config):
+        SQLALCHEMY_DATABASE_URI = f"sqlite:///{db_path}"
+
+    demo_app = create_app(DemoBuildConfig)
+    with demo_app.app_context():
+        db.create_all()
+        seed_database(sem_questoes=True)
+        res = carregar_oficiais(pasta_uploads=uploads_dir, base_dir=root)
+
+        qtd_usuarios = Usuario.query.count()
+        qtd_questoes = Questao.query.count()
+        qtd_anuladas = Questao.query.filter_by(anulada=True).count()
+        por_grupo = (
+            db.session.query(Questao.ano, Curso.nome, Questao.componente, func.count(Questao.id))
+            .outerjoin(Curso, Questao.curso_id == Curso.id)
+            .group_by(Questao.ano, Curso.nome, Questao.componente)
+            .order_by(Questao.ano, Curso.nome, Questao.componente)
+            .all()
+        )
+        qtd_imagens = len([f for f in os.listdir(uploads_dir) if os.path.isfile(os.path.join(uploads_dir, f))])
+
+        click.echo("\n=== Resumo build-demo-db ===")
+        click.echo(f"Banco: {db_path}")
+        click.echo(f"Usuários: {qtd_usuarios}")
+        click.echo(f"Questões totais: {qtd_questoes} (anuladas: {qtd_anuladas})")
+        for ano, curso_nome, comp, qtd in por_grupo:
+            click.echo(f"  - {ano} | {curso_nome or 'Formação Geral'} | {comp}: {qtd}")
+        click.echo(f"Imagens em uploads/: {qtd_imagens}")
+
+        db.session.remove()
+        db.engine.dispose()
+
+    return {
+        "db_path": db_path,
+        "uploads_dir": uploads_dir,
+        "usuarios": qtd_usuarios,
+        "questoes": qtd_questoes,
+        "anuladas": qtd_anuladas,
+        "imagens": qtd_imagens,
+        "importacao": res,
+    }
+
+
+@click.command("build-demo-db")
+@with_appcontext
+def build_demo_db_command():
+    """Recria demo/instance/enade.db e demo/instance/uploads/ com as provas oficiais."""
+    build_demo_db()

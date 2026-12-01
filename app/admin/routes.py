@@ -25,15 +25,15 @@ from app.models import (
     ProfessorArea, AlteracaoUsuario, TokenRecuperacao, utc_now
 )
 from app.services.email import simular_envio_recuperacao
+from app.services.importacao import (
+    validar_arquivo,
+    gravar_importacao,
+    CSV_HEADERS_ESPERADOS,
+    allowed_file,
+    MAX_FILE_SIZE,
+)
 
-ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg'}
-MAX_FILE_SIZE = 2 * 1024 * 1024  # 2MB
-MAX_ZIP_TOTAL_IMAGES_SIZE = 30 * 1024 * 1024  # 30MB
 IMPORT_TTL_SECONDS = 3600  # 1 hora
-
-
-def allowed_file(filename):
-    return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
 
 
 @admin_bp.route('/')
@@ -720,15 +720,6 @@ def editar_comentario(id):
 # Importação de Edição em CSV (RNF10)
 # ==============================================================================
 
-CSV_HEADERS_ESPERADOS = [
-    'ano', 'curso', 'numero', 'rotulo', 'componente', 'area', 'tipo',
-    'enunciado', 'alt_a', 'alt_b', 'alt_c', 'alt_d', 'alt_e',
-    'gabarito', 'padrao_resposta', 'anulada', 'origem', 'imagem'
-]
-
-_FIGURA_MARKER_RE = re.compile(r'\[FIGURA(?:\s+(\d+))?(?:\s*:\s*([^\]]*))?\]', re.IGNORECASE)
-
-
 def _importacoes_root() -> str:
     root = os.path.join(current_app.instance_path, 'importacoes')
     os.makedirs(root, exist_ok=True)
@@ -757,44 +748,6 @@ def _limpar_importacoes_expiradas():
         pass
 
 
-def _is_safe_zip_member(name: str) -> bool:
-    if not name:
-        return False
-    norm = name.replace('\\', '/')
-    if norm.startswith('/') or ':' in norm:
-        return False
-    parts = [p for p in norm.split('/') if p]
-    if any(p in ('..', '.') for p in parts):
-        return False
-    return True
-
-
-def _extrair_descricoes_figuras(enunciado: str, qtd_imagens: int) -> list:
-    """Extrai descrições dos marcadores [FIGURA] ou [FIGURA n: desc] no enunciado."""
-    descs_por_ordem = {}
-    descs_sequenciais = []
-    for m in _FIGURA_MARKER_RE.finditer(enunciado or ''):
-        num_str = m.group(1)
-        desc = (m.group(2) or '').strip()
-        if num_str:
-            descs_por_ordem[int(num_str)] = desc
-        else:
-            descs_sequenciais.append(desc)
-
-    resultado = []
-    seq_idx = 0
-    for idx in range(1, qtd_imagens + 1):
-        if idx in descs_por_ordem and descs_por_ordem[idx]:
-            resultado.append(descs_por_ordem[idx])
-        elif seq_idx < len(descs_sequenciais):
-            d = descs_sequenciais[seq_idx]
-            seq_idx += 1
-            resultado.append(d or f"Figura {idx}")
-        else:
-            resultado.append(f"Figura {idx}")
-    return resultado
-
-
 @admin_bp.route('/questoes/importar/preview-img/<import_id>/<path:filename>')
 @requer_perfil('admin')
 def preview_import_imagem(import_id, filename):
@@ -810,8 +763,8 @@ def preview_import_imagem(import_id, filename):
 def importar_questoes():
     """
     Importação em 2 etapas de questões via CSV ou ZIP (com pasta figuras/):
-    Etapa 1: Upload e validação total (RN02/RN22 + unicidade + imagens). Salva prévia em instance/importacoes/<uuid>/.
-    Etapa 2: Confirmação e commit atômico de todas as questões.
+    Etapa 1: Upload e validação total via app.services.importacao.validar_arquivo.
+    Etapa 2: Confirmação e commit atômico via gravar_importacao.
     """
     if request.method == 'POST':
         # Etapa 2: Confirmação da importação prévia
@@ -829,62 +782,13 @@ def importar_questoes():
                 with open(json_path, 'r', encoding='utf-8') as f:
                     questoes_validadas = json.load(f)
 
-                cursos_cache = {c.nome.lower(): c.id for c in Curso.query.all()}
                 uploads_dir = os.path.join(current_app.instance_path, 'uploads')
                 imagens_temp_dir = os.path.join(pasta_import, 'imagens')
+                res_grav = gravar_importacao(questoes_validadas, imagens_temp_dir, uploads_dir)
 
-                for item in questoes_validadas:
-                    curso_id = None
-                    if item['componente'] == 'especifico' and item.get('curso'):
-                        curso_id = cursos_cache.get(item['curso'].strip().lower())
-                    q = Questao(
-                        ano=item['ano'],
-                        curso_id=curso_id,
-                        numero=item['numero'],
-                        rotulo=item.get('rotulo'),
-                        componente=item['componente'],
-                        area=item['area'],
-                        tipo=item['tipo'],
-                        enunciado=item['enunciado'],
-                        anulada=item['anulada'],
-                        gabarito_oficial=item.get('gabarito'),
-                        padrao_resposta=item.get('padrao_resposta'),
-                        origem=item.get('origem', 'manual'),
-                        comentario_status='rascunho',
-                        criada_em=utc_now(),
-                        atualizada_em=utc_now()
-                    )
-                    db.session.add(q)
-                    db.session.flush()
-
-                    if item['tipo'] == 'objetiva':
-                        for letra in ('A', 'B', 'C', 'D', 'E'):
-                            db.session.add(Alternativa(
-                                questao_id=q.id,
-                                letra=letra,
-                                texto=item['alternativas'][letra]
-                            ))
-
-                    # Copia imagens associadas para instance/uploads/
-                    for img_item in item.get('imagens', []):
-                        src_img = os.path.join(imagens_temp_dir, img_item['arquivo_temp'])
-                        if os.path.isfile(src_img):
-                            os.makedirs(uploads_dir, exist_ok=True)
-                            ext = img_item['arquivo_temp'].rsplit('.', 1)[1].lower()
-                            novo_nome = f"{uuid.uuid4().hex}.{ext}"
-                            shutil.copy2(src_img, os.path.join(uploads_dir, novo_nome))
-                            db.session.add(QuestaoImagem(
-                                questao_id=q.id,
-                                ordem=img_item['ordem'],
-                                arquivo=novo_nome,
-                                descricao=img_item['descricao']
-                            ))
-
-                db.session.commit()
-                total_importado = len(questoes_validadas)
                 _remover_importacao(import_id)
                 session.pop('csv_import_id', None)
-                flash(f"Sucesso! {total_importado} questões importadas como rascunho de comentário.", "sucesso")
+                flash(f"Sucesso! {res_grav['importadas']} questões importadas como rascunho de comentário.", "sucesso")
                 return redirect(url_for('admin.questoes'))
 
             except Exception as e:
@@ -903,290 +807,30 @@ def importar_questoes():
             flash("Selecione um arquivo CSV ou ZIP para importar.", "erro")
             return redirect(url_for('admin.importar_questoes'))
 
-        nome_arq_lower = arquivo.filename.lower()
-        eh_zip = nome_arq_lower.endswith('.zip')
-        eh_csv = nome_arq_lower.endswith('.csv')
-
-        if not eh_csv and not eh_zip:
-            flash("O arquivo deve ter extensão .csv ou .zip.", "erro")
-            return redirect(url_for('admin.importar_questoes'))
-
         import_id = uuid.uuid4().hex
         pasta_import = os.path.join(_importacoes_root(), import_id)
         imagens_temp_dir = os.path.join(pasta_import, 'imagens')
-        os.makedirs(imagens_temp_dir, exist_ok=True)
 
-        imagens_extraidas = {}  # nome_arquivo_lower -> {'nome_safe': str, 'tamanho': int}
-        conteudo_bytes = None
+        resultado = validar_arquivo(arquivo, arquivo.filename, imagens_temp_dir, ignorar_duplicadas=False)
 
-        if eh_zip:
-            zip_bytes = io.BytesIO(arquivo.read())
-            try:
-                with zipfile.ZipFile(zip_bytes, 'r') as zf:
-                    total_img_bytes = 0
-                    csv_members = []
-                    for info in zf.infolist():
-                        if info.is_dir():
-                            continue
-                        norm_name = info.filename.replace('\\', '/')
-                        if norm_name.startswith('__MACOSX/'):
-                            continue
-                        if not _is_safe_zip_member(norm_name):
-                            _remover_importacao(import_id)
-                            flash(f"Arquivo ZIP rejeitado por caminho inseguro: {info.filename}", "erro")
-                            return redirect(url_for('admin.importar_questoes'))
-
-                        if norm_name.lower().endswith('.csv'):
-                            csv_members.append(info)
-                        elif norm_name.lower().startswith('figuras/'):
-                            rel_fig = norm_name[len('figuras/'):]
-                            if '/' in rel_fig or not rel_fig:
-                                continue
-                            if not allowed_file(rel_fig):
-                                continue
-                            if info.file_size > MAX_FILE_SIZE:
-                                _remover_importacao(import_id)
-                                flash(f"A imagem '{rel_fig}' ultrapassa o limite de 2MB.", "erro")
-                                return redirect(url_for('admin.importar_questoes'))
-                            total_img_bytes += info.file_size
-                            if total_img_bytes > MAX_ZIP_TOTAL_IMAGES_SIZE:
-                                _remover_importacao(import_id)
-                                flash("O total de imagens no ZIP ultrapassa o limite de 30MB.", "erro")
-                                return redirect(url_for('admin.importar_questoes'))
-                            data_img = zf.read(info)
-                            if len(data_img) > MAX_FILE_SIZE:
-                                _remover_importacao(import_id)
-                                flash(f"A imagem '{rel_fig}' ultrapassa o limite de 2MB.", "erro")
-                                return redirect(url_for('admin.importar_questoes'))
-                            safe_name = secure_filename(rel_fig)
-                            with open(os.path.join(imagens_temp_dir, safe_name), 'wb') as out_f:
-                                out_f.write(data_img)
-                            imagens_extraidas[rel_fig.lower()] = {
-                                'nome_safe': safe_name,
-                                'tamanho': len(data_img),
-                            }
-                        else:
-                            _remover_importacao(import_id)
-                            flash(f"Arquivo fora de figuras/ não permitido no ZIP: {info.filename}", "erro")
-                            return redirect(url_for('admin.importar_questoes'))
-
-                    if not csv_members:
-                        _remover_importacao(import_id)
-                        flash("Nenhum arquivo .csv encontrado dentro do ZIP.", "erro")
-                        return redirect(url_for('admin.importar_questoes'))
-                    conteudo_bytes = zf.read(csv_members[0])
-            except zipfile.BadZipFile:
-                _remover_importacao(import_id)
-                flash("O arquivo ZIP enviado está corrompido ou é inválido.", "erro")
-                return redirect(url_for('admin.importar_questoes'))
-        else:
-            conteudo_bytes = arquivo.read()
-
-        try:
-            conteudo_texto = conteudo_bytes.decode('utf-8-sig')
-        except UnicodeDecodeError:
-            try:
-                conteudo_texto = conteudo_bytes.decode('latin-1')
-            except Exception:
-                _remover_importacao(import_id)
-                flash("Não foi possível ler o arquivo. Verifique se a codificação é UTF-8.", "erro")
-                return redirect(url_for('admin.importar_questoes'))
-
-        leitor = csv.reader(io.StringIO(conteudo_texto))
-        linhas = list(leitor)
-
-        if not linhas:
+        if resultado.get('flash_erro'):
             _remover_importacao(import_id)
-            flash("O arquivo CSV está vazio.", "erro")
+            flash(resultado['flash_erro'], "erro")
             return redirect(url_for('admin.importar_questoes'))
 
-        headers_arquivo = [h.strip().lower() for h in linhas[0]]
-        cabecalho_valido = all(h in headers_arquivo for h in ['ano', 'curso', 'numero', 'componente', 'area', 'tipo', 'enunciado', 'gabarito'])
-
-        if not cabecalho_valido:
-            _remover_importacao(import_id)
-            flash("Cabeçalho CSV inválido. Utilize o modelo de exemplo para referência.", "erro")
-            return redirect(url_for('admin.importar_questoes'))
-
-        cursos_banco = {c.nome.lower(): c.id for c in Curso.query.all()}
-        erros_linhas = []
-        questoes_validas = []
-        avisos_ignoradas = []
-        chaves_no_csv = set()
-
-        idx_map = {h: i for i, h in enumerate(headers_arquivo)}
-
-        def get_val(row, col_name, default=''):
-            idx = idx_map.get(col_name)
-            return row[idx].strip() if (idx is not None and idx < len(row)) else default
-
-        for num_linha, row in enumerate(linhas[1:], start=2):
-            if not row or all(not cell.strip() for cell in row):
-                continue
-
-            erros_da_linha = []
-            ano_str = get_val(row, 'ano')
-            curso_str = get_val(row, 'curso')
-            numero_str = get_val(row, 'numero')
-            rotulo = get_val(row, 'rotulo') or None
-            componente = get_val(row, 'componente').lower()
-            area = get_val(row, 'area')
-            tipo = get_val(row, 'tipo').lower()
-            enunciado = get_val(row, 'enunciado')
-            gabarito = get_val(row, 'gabarito').upper()
-            padrao = get_val(row, 'padrao_resposta')
-            anulada_str = get_val(row, 'anulada').lower()
-            anulada = anulada_str in ('1', 'true', 'sim', 's', 'v')
-            origem = get_val(row, 'origem').lower() or 'manual'
-            imagem_col = get_val(row, 'imagem')
-
-            try:
-                ano_val = int(ano_str)
-                if ano_val < 1990 or ano_val > 2100:
-                    erros_da_linha.append("Ano inválido.")
-            except ValueError:
-                erros_da_linha.append("Ano deve ser numérico.")
-                ano_val = None
-
-            if componente == 'especifico':
-                if not curso_str:
-                    erros_da_linha.append("Curso não informado para o Componente Específico.")
-                elif curso_str.lower() not in cursos_banco:
-                    erros_da_linha.append(f"Curso '{curso_str}' não encontrado no sistema.")
-            else:
-                curso_str = curso_str or "Formação Geral (Comum)"
-
-            try:
-                numero_val = int(numero_str)
-                if numero_val <= 0:
-                    erros_da_linha.append("Número da questão deve ser positivo.")
-            except ValueError:
-                erros_da_linha.append("Número da questão deve ser numérico.")
-                numero_val = None
-
-            # Convenção de rótulo de discursiva: discursiva N recebe numero = 100 + N
-            if tipo == 'discursiva' and rotulo and numero_val is not None and numero_val < 100:
-                numero_val = 100 + numero_val
-
-            if componente not in ('formacao_geral', 'especifico'):
-                erros_da_linha.append("Componente deve ser 'formacao_geral' ou 'especifico'.")
-
-            if origem not in ('ficticia', 'inep', 'manual'):
-                erros_da_linha.append("Origem deve ser 'ficticia', 'inep' ou 'manual'.")
-
-            if not area:
-                erros_da_linha.append("Área de conhecimento não informada.")
-
-            if tipo not in ('objetiva', 'discursiva'):
-                erros_da_linha.append("Tipo deve ser 'objetiva' ou 'discursiva'.")
-
-            if not enunciado:
-                erros_da_linha.append("Enunciado não informado.")
-
-            alternativas = {}
-            if tipo == 'objetiva':
-                if not anulada and gabarito not in ('A', 'B', 'C', 'D', 'E'):
-                    erros_da_linha.append(f"Gabarito '{gabarito}' inválido para objetiva (deve ser A, B, C, D ou E).")
-                elif anulada and gabarito not in ('A', 'B', 'C', 'D', 'E'):
-                    gabarito = None
-                for letra in ('A', 'B', 'C', 'D', 'E'):
-                    alt_texto = get_val(row, f'alt_{letra.lower()}')
-                    alternativas[letra] = alt_texto
-                    if not alt_texto:
-                        erros_da_linha.append(f"Texto da alternativa {letra} não informado.")
-            elif tipo == 'discursiva':
-                gabarito = 'DISCURSIVA' if (not anulada or gabarito) else None
-                if not anulada and not padrao:
-                    erros_da_linha.append("Padrão de resposta esperado não informado para questão discursiva.")
-
-            # Validação de imagens (coluna 'imagem' separada por ';')
-            imagens_linha = []
-            if imagem_col:
-                nomes_imgs = [x.strip() for x in imagem_col.split(';') if x.strip()]
-                descs = _extrair_descricoes_figuras(enunciado, len(nomes_imgs))
-                for idx_img, nome_img in enumerate(nomes_imgs, start=1):
-                    chave_img = os.path.basename(nome_img).lower()
-                    if not allowed_file(chave_img):
-                        erros_da_linha.append(f"Imagem '{nome_img}' deve ser PNG ou JPG.")
-                    elif chave_img not in imagens_extraidas:
-                        erros_da_linha.append(f"Imagem '{nome_img}' ausente na pasta figuras/ do ZIP.")
-                    else:
-                        imagens_linha.append({
-                            'ordem': idx_img,
-                            'arquivo_temp': imagens_extraidas[chave_img]['nome_safe'],
-                            'descricao': descs[idx_img - 1],
-                        })
-
-            # Unicidade e FG repetida entre cursos
-            linha_ignorada_fg = False
-            if ano_val and numero_val:
-                if componente == 'formacao_geral':
-                    chave = (ano_val, 'formacao_geral', numero_val)
-                    if chave in chaves_no_csv:
-                        erros_da_linha.append(f"Questão de Formação Geral repetida no arquivo CSV (Ano {ano_val}, nº {numero_val}).")
-                    else:
-                        chaves_no_csv.add(chave)
-
-                    existente = Questao.query.filter_by(ano=ano_val, componente='formacao_geral', numero=numero_val).first()
-                    if existente:
-                        if existente.enunciado.strip() == enunciado.strip():
-                            linha_ignorada_fg = True
-                            avisos_ignoradas.append(
-                                f"Linha {num_linha} (Ano {ano_val}, nº {numero_val}): Formação Geral já cadastrada — linha ignorada."
-                            )
-                        else:
-                            erros_da_linha.append(f"Já existe questão cadastrada no sistema com Ano {ano_val} (Formação Geral, nº {numero_val}).")
-                else:
-                    if curso_str and curso_str.lower() in cursos_banco:
-                        chave = (ano_val, curso_str.lower(), numero_val)
-                        if chave in chaves_no_csv:
-                            erros_da_linha.append(f"Questão repetida no arquivo CSV (Ano {ano_val}, {curso_str}, nº {numero_val}).")
-                        else:
-                            chaves_no_csv.add(chave)
-
-                        c_id = cursos_banco.get(curso_str.lower())
-                        if c_id:
-                            existente = Questao.query.filter_by(ano=ano_val, curso_id=c_id, numero=numero_val).first()
-                            if existente:
-                                erros_da_linha.append(f"Já existe questão cadastrada no sistema com Ano {ano_val}, {curso_str}, nº {numero_val}.")
-
-            if linha_ignorada_fg:
-                continue
-
-            if erros_da_linha:
-                erros_linhas.append({
-                    'linha': num_linha,
-                    'identificador': f"ENADE {ano_str} · {curso_str} · {rotulo or ('Questão ' + numero_str)}",
-                    'erros': erros_da_linha
-                })
-            else:
-                questoes_validas.append({
-                    'ano': ano_val,
-                    'curso': curso_str,
-                    'numero': numero_val,
-                    'rotulo': rotulo,
-                    'componente': componente,
-                    'area': area,
-                    'tipo': tipo,
-                    'enunciado': enunciado,
-                    'alternativas': alternativas,
-                    'gabarito': gabarito,
-                    'padrao_resposta': padrao if tipo == 'discursiva' else None,
-                    'anulada': anulada,
-                    'origem': origem,
-                    'imagens': imagens_linha,
-                })
-
-        if erros_linhas:
+        if not resultado['ok']:
             _remover_importacao(import_id)
             return render_template(
                 'admin/importar_csv.html',
                 ativo='questoes',
-                erros_linhas=erros_linhas,
-                total_linhas_processadas=len(linhas) - 1,
+                erros_linhas=resultado['erros_linhas'],
+                total_linhas_processadas=resultado['total_linhas_processadas'],
                 questoes_validas=None,
-                avisos_ignoradas=avisos_ignoradas,
+                avisos_ignoradas=resultado['avisos_ignoradas'],
             )
+
+        questoes_validas = resultado['questoes_validas']
+        avisos_ignoradas = resultado['avisos_ignoradas']
 
         if not questoes_validas and avisos_ignoradas:
             _remover_importacao(import_id)
