@@ -252,6 +252,31 @@ O comando `flask seed` cadastra automaticamente as seguintes contas para testes:
   - **RN17:** Contas não são apagadas pela interface, só desativadas; seus dados e respostas continuam no histórico.
   - **RN18 (Privacidade / LGPD):** A gestão de usuários exibe apenas dados cadastrais, nunca respostas, simulados ou desempenho.
   - **RN19:** Um professor precisa ter pelo menos uma área atribuída; sem área, vê o aviso *"Nenhuma área atribuída. Procure a administração."* e não acessa comentários.
+- **RN21:** Questões fictícias que já possuem respostas de estudantes não são apagadas na limpeza (`limpar-ficticias`), apenas anuladas.
+- **RN22 (Exceção à RN02):** Questões anuladas pelo INEP (`anulada = 1`) podem ser cadastradas/importadas sem gabarito oficial. No modo estudo, exibem *"Questão anulada pelo INEP — não há gabarito oficial"* com o botão de responder desabilitado, permanecendo fora de simulados e do cálculo de desempenho.
+
+---
+
+## 📥 Como Importar uma Prova Oficial do ENADE (INEP)
+
+1. **Preparar o banco sem questões fictícias (opcional):**
+   - Para um ambiente limpo apenas com cursos e usuários:
+     ```bash
+     flask --app app init-db
+     flask --app app seed --sem-questoes
+     ```
+   - Para limpar questões fictícias de um banco já populado (remove as sem respostas e anula as respondidas, conforme RN21):
+     ```bash
+     flask --app app limpar-ficticias
+     ```
+2. **Montar o CSV ou pacote ZIP:**
+   - **CSV:** utilize as colunas `ano, curso, numero, rotulo, componente, area, tipo, enunciado, alt_a, alt_b, alt_c, alt_d, alt_e, gabarito, padrao_resposta, anulada, origem, imagem` (`rotulo`, `origem` e `imagem` são opcionais).
+   - **Discursivas:** informe `rotulo` (ex.: `Discursiva 3`) e use `numero = 100 + N` (ou informe `N` que a importação converte automaticamente para `100 + N` quando houver `rotulo`).
+   - **Anuladas sem gabarito:** defina `anulada = 1` e deixe `gabarito` vazio (RN22).
+   - **Formação Geral em múltiplos cursos:** linhas de `formacao_geral` já cadastradas no mesmo ano/número com o mesmo enunciado são ignoradas automaticamente.
+   - **Formatação no enunciado/alternativas:** use blocos entre ```` ``` ```` para código, linhas com ` | ` para tabelas e `[FIGURA 1: descrição]` para posicionar imagens.
+   - **ZIP com imagens:** compacte o `.csv` na raiz junto com uma pasta `figuras/` contendo os arquivos `.png`/`.jpg` (máx. 2 MB por imagem e 30 MB no total) listados na coluna `imagem` separados por `;`.
+3. **Importar pela interface:** acesse `/admin/questoes/importar`, envie o `.csv` ou `.zip`, confira as miniaturas/avisos na prévia e clique em **Confirmar importação**.
 
 ---
 

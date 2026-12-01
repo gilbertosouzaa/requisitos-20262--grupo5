@@ -33,6 +33,20 @@
     {% endif %}
   {% endwith %}
 
+  <!-- Avisos de Formação Geral já cadastrada (linhas ignoradas) -->
+  {% if avisos_ignoradas %}
+    <div class="alert-box" role="status" style="margin-bottom: 20px; border: 1.5px solid #f29900; background: #fef7e0;">
+      <div>
+        <strong>Avisos da importação:</strong>
+        <ul style="margin: 6px 0 0; padding-left: 18px; font-size: 0.875rem;">
+          {% for aviso in avisos_ignoradas %}
+            <li>{{ aviso }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  {% endif %}
+
   <!-- CENÁRIO 1: Erros encontrados na validação do CSV -->
   {% if erros_linhas %}
     <section class="card" style="padding: 24px; border: 2px solid var(--color-danger-border); border-radius: 10px; background: #fffdfd; margin-bottom: 28px;">
@@ -118,27 +132,44 @@
         <table class="custom-table" aria-label="Pré-visualização das questões a importar">
           <thead>
             <tr>
-              <th scope="col" style="width: 50px;">#</th>
+              <th scope="col" style="width: 70px;">#</th>
               <th scope="col">Curso</th>
-              <th scope="col" style="width: 70px;">Ano</th>
+              <th scope="col" style="width: 65px;">Ano</th>
               <th scope="col">Componente</th>
               <th scope="col">Área</th>
               <th scope="col" style="width: 80px;">Tipo</th>
               <th scope="col" style="width: 60px;">Gab.</th>
+              <th scope="col" style="width: 70px;">Origem</th>
+              <th scope="col">Imagens</th>
               <th scope="col">Enunciado (resumo)</th>
             </tr>
           </thead>
           <tbody>
             {% for q in questoes_validas %}
               <tr>
-                <td style="font-weight: 700;">{{ q.numero }}</td>
+                <td style="font-weight: 700;">{{ q.rotulo or q.numero }}</td>
                 <td>{{ q.curso or 'Formação Geral' }}</td>
                 <td>{{ q.ano }}</td>
                 <td style="font-size: 0.8125rem;">{{ q.componente }}</td>
                 <td style="font-size: 0.8125rem;">{{ q.area }}</td>
                 <td style="font-size: 0.8125rem; text-transform: capitalize;">{{ q.tipo }}</td>
-                <td style="font-weight: 700;">{{ q.gabarito }}</td>
-                <td style="font-size: 0.8125rem; max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                <td style="font-weight: 700;">{{ q.gabarito or ('ANULADA' if q.anulada else '—') }}</td>
+                <td style="font-size: 0.8125rem; text-transform: uppercase;">{{ q.origem }}</td>
+                <td>
+                  {% if q.imagens and import_id %}
+                    <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+                      {% for im in q.imagens %}
+                        <img src="{{ url_for('admin.preview_import_imagem', import_id=import_id, filename=im.arquivo_temp) }}"
+                             alt="{{ im.descricao }}"
+                             title="{{ im.descricao }}"
+                             style="width: 44px; height: 34px; object-fit: cover; border: 1px solid #ccc; border-radius: 4px;">
+                      {% endfor %}
+                    </div>
+                  {% else %}
+                    <span class="text-muted" style="font-size: 0.75rem;">—</span>
+                  {% endif %}
+                </td>
+                <td style="font-size: 0.8125rem; max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
                   {{ q.enunciado }}
                 </td>
               </tr>
@@ -154,24 +185,24 @@
       
       <!-- Formulário de Upload -->
       <section class="card" style="padding: 24px; border: 1.5px solid var(--color-border); border-radius: 10px; background: #ffffff;">
-        <h2 style="font-size: 1.15rem; margin: 0 0 16px;">Selecione o arquivo CSV</h2>
+        <h2 style="font-size: 1.15rem; margin: 0 0 16px;">Selecione o arquivo CSV ou ZIP</h2>
 
         <form method="POST" action="{{ url_for('admin.importar_questoes') }}" enctype="multipart/form-data" id="form-importar-csv">
           <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
           <div class="form-group" style="margin-bottom: 20px;">
             <label for="arquivo_csv" style="font-weight: 600; font-size: 0.875rem;">
-              Arquivo CSV <span style="color: var(--color-danger-text);">*</span>
+              Arquivo (.csv ou .zip com pasta figuras/) <span style="color: var(--color-danger-text);">*</span>
             </label>
             <input type="file"
                    id="arquivo_csv"
                    name="arquivo_csv"
-                   accept=".csv, text/csv"
+                   accept=".csv, .zip, text/csv, application/zip"
                    class="form-control"
                    style="padding: 8px 12px;"
                    required>
             <span class="text-muted" style="font-size: 0.8125rem; margin-top: 4px; display: block;">
-              Codificação recomendada: UTF-8.
+              Codificação recomendada: UTF-8. Imagens PNG/JPG em figuras/ até 2 MB cada (30 MB no total).
             </span>
           </div>
 
@@ -190,11 +221,11 @@
       <aside class="card" style="padding: 20px; border: 1.5px solid var(--color-border); border-radius: 10px; background: #fafafa;">
         <h2 style="font-size: 1rem; margin: 0 0 8px;">Modelo e Instruções</h2>
         <p class="text-muted" style="margin: 0 0 14px; font-size: 0.875rem; line-height: 1.45;">
-          Para garantir o processamento correto, o arquivo CSV deve seguir estritamente o layout com os 15 campos obrigatórios:
+          Colunas aceitas (<code>rotulo</code>, <code>origem</code> e <code>imagem</code> são opcionais):
         </p>
 
         <div style="font-family: monospace; font-size: 0.75rem; background: #ffffff; padding: 10px; border: 1px solid var(--color-border); border-radius: 6px; overflow-x: auto; margin-bottom: 16px;">
-          ano, curso, numero, componente, area, tipo, enunciado, alt_a, alt_b, alt_c, alt_d, alt_e, gabarito, padrao_resposta, anulada
+          ano, curso, numero, rotulo, componente, area, tipo, enunciado, alt_a, alt_b, alt_c, alt_d, alt_e, gabarito, padrao_resposta, anulada, origem, imagem
         </div>
 
         <a href="{{ url_for('admin.baixar_exemplo_csv') }}" class="btn btn-secondary" style="width: 100%; display: inline-flex; justify-content: center; align-items: center; gap: 8px;">

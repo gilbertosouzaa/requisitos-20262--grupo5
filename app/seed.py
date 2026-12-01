@@ -6,7 +6,7 @@ from flask.cli import with_appcontext
 from app.extensions import db
 from app.models import Curso, Usuario, Questao, Alternativa, ProfessorArea, TokenRecuperacao, AlteracaoUsuario
 
-def seed_database():
+def seed_database(sem_questoes: bool = False):
     """Popula o banco com os cursos, usuários de teste e questões do ENADE 2023 e 2021."""
     click.echo("Iniciando seed do banco de dados...")
 
@@ -89,6 +89,11 @@ def seed_database():
         db.session.add(ProfessorArea(usuario_id=marcelo.id, area="Redes"))
         click.echo("Usuário 'marcelo@teste.com' criado.")
 
+    if sem_questoes:
+        db.session.commit()
+        click.echo("Seed concluído sem questões (apenas cursos e usuários).")
+        return
+
     cc_id = cursos_map["Ciência da Computação"].id
     ec_id = cursos_map["Engenharia de Computação"].id
     si_id = cursos_map["Sistemas de Informação"].id
@@ -114,6 +119,7 @@ def seed_database():
                 comentario = None if sem_comentario else f"Comentário oficial explicativo da questão {num}: a alternativa {gabarito} é correta com base nos princípios da área de {area}."
                 enunciado = f"Considere o texto temático sobre {area.lower()} e responsabilidade social no contexto contemporâneo. Com base nas premissas apresentadas, avalie as asserções a seguir. [questão fictícia para protótipo]"
                 q = Questao(
+                    origem="ficticia",
                     ano=2023,
                     curso_id=None,
                     numero=num,
@@ -154,6 +160,7 @@ def seed_database():
                 )
                 enunciado = f"Com base na charge e no trecho da reportagem sobre {area.lower()}, elabore um texto dissertativo-argumentativo apresentando duas propostas de intervenção. [questão fictícia para protótipo]"
                 q = Questao(
+                    origem="ficticia",
                     ano=2023,
                     curso_id=None,
                     numero=num,
@@ -186,6 +193,7 @@ def seed_database():
                 placeholder_img = f"[diagrama de {area.lower()} e grafo de dependências]" if num in [13, 22, 30] else None
                 enunciado = f"Analise o trecho de código e as especificações técnicas da arquitetura na área de {area}. Considerando as boas práticas da computação e eficiência algorítmica, assinale a opção correta. [questão fictícia para protótipo]"
                 q = Questao(
+                    origem="ficticia",
                     ano=2023,
                     curso_id=cc_id,
                     numero=num,
@@ -227,6 +235,7 @@ def seed_database():
                 )
                 enunciado = f"Uma equipe de desenvolvimento necessita modelar uma solução de alto desempenho para {area.lower()}. Apresente a arquitetura recomendada e o pseudocódigo da função principal. [questão fictícia para protótipo]"
                 q = Questao(
+                    origem="ficticia",
                     ano=2023,
                     curso_id=cc_id,
                     numero=num,
@@ -256,6 +265,7 @@ def seed_database():
                 comentario = f"Comentário da questão {num} ({area}): a alternativa {gabarito} aborda com precisão os parâmetros de temporização e arquitetura de hardware."
                 enunciado = f"Considere a implementação de um sistema crítico em hardware na área de {area}. Com base nos requisitos de latência, consumo energético e sincronismo de clock, assinale a opção correta. [questão fictícia para protótipo]"
                 q = Questao(
+                    origem="ficticia",
                     ano=2023,
                     curso_id=ec_id,
                     numero=num,
@@ -296,6 +306,7 @@ def seed_database():
                 )
                 enunciado = f"Projete a arquitetura de controle e o fluxo de dados para um módulo de {area.lower()}. Justifique as decisões de projeto considerando tempo de propagação e taxa de amostragem. [questão fictícia para protótipo]"
                 q = Questao(
+                    origem="ficticia",
                     ano=2023,
                     curso_id=ec_id,
                     numero=num,
@@ -325,6 +336,7 @@ def seed_database():
                 comentario = f"Comentário da questão {num} ({area}): a alternativa {gabarito} reflete as melhores práticas de governança e alinhamento estratégico."
                 enunciado = f"No contexto de governança e processos de negócio para {area.lower()}, analise o cenário corporativo apresentado e assinale a alternativa adequada. [questão fictícia para protótipo]"
                 q = Questao(
+                    origem="ficticia",
                     ano=2023,
                     curso_id=si_id,
                     numero=num,
@@ -365,6 +377,7 @@ def seed_database():
                 )
                 enunciado = f"Elabore uma proposta de transformação digital integrando {area.lower()} às estratégias de negócio da organização. Apresente os indicadores-chave de desempenho (KPIs) recomendados. [questão fictícia para protótipo]"
                 q = Questao(
+                    origem="ficticia",
                     ano=2023,
                     curso_id=si_id,
                     numero=num,
@@ -392,6 +405,7 @@ def seed_database():
                 gabarito = letras[num % 5]
                 enunciado = f"Leia o excerto acerca das transformações na sociedade digital e {area.lower()}. Indique a conclusão válida. [questão fictícia para protótipo]"
                 q = Questao(
+                    origem="ficticia",
                     ano=2021,
                     curso_id=None,
                     numero=num,
@@ -423,6 +437,7 @@ def seed_database():
                 padrao = "Padrão de resposta esperado com fundamentação sociológica e diretrizes legais vigentes."
                 enunciado = "Discorra sobre a governança de dados pessoais e o princípio da transparência pública. [questão fictícia para protótipo]"
                 q = Questao(
+                    origem="ficticia",
                     ano=2021,
                     curso_id=None,
                     numero=num,
@@ -453,6 +468,7 @@ def seed_database():
                 comentario = None if sem_comentario else f"Comentário da questão {num} de 2021: a opção {gabarito} atende à definição teórica de {area}."
                 enunciado = f"Com relação aos protocolos e estruturas em {area}, avalie as implementações sob a ótica da escalabilidade. [questão fictícia para protótipo]"
                 q = Questao(
+                    origem="ficticia",
                     ano=2021,
                     curso_id=cc_id,
                     numero=num,
@@ -489,6 +505,7 @@ def seed_database():
                 )
                 enunciado = "Considere um sistema bancário distribuído com alta concorrência de transações. Elabore uma estratégia de isolamento que previna leituras sujas e deadlocks. [questão fictícia para protótipo]"
                 q = Questao(
+                    origem="ficticia",
                     ano=2021,
                     curso_id=cc_id,
                     numero=num,
@@ -517,11 +534,49 @@ def init_db_command():
 
 
 @click.command("seed")
+@click.option("--sem-questoes", is_flag=True, default=False, help="Cria apenas cursos e usuários, sem cadastrar questões.")
 @with_appcontext
-def seed_command():
+def seed_command(sem_questoes):
     """Popula o banco com os dados iniciais."""
     db.create_all()
-    seed_database()
+    seed_database(sem_questoes=sem_questoes)
+
+
+def limpar_ficticias() -> tuple:
+    """Remove questões fictícias sem respostas; as que já têm respostas são anuladas (RN21)."""
+    from app.models import RespostaEstudo, SimuladoQuestao, SimuladoResposta
+
+    ficticias = Questao.query.filter_by(origem="ficticia").all()
+    removidas = 0
+    anuladas = 0
+
+    for q in ficticias:
+        tem_resposta = (
+            RespostaEstudo.query.filter_by(questao_id=q.id).first() is not None
+            or SimuladoQuestao.query.filter_by(questao_id=q.id).first() is not None
+            or SimuladoResposta.query.filter_by(questao_id=q.id).first() is not None
+        )
+        if tem_resposta:
+            if not q.anulada:
+                q.anulada = True
+            anuladas += 1
+        else:
+            db.session.delete(q)
+            removidas += 1
+
+    db.session.commit()
+    return removidas, anuladas
+
+
+@click.command("limpar-ficticias")
+@with_appcontext
+def limpar_ficticias_command():
+    """Remove questões fictícias sem respostas e anula as que já possuem respostas (RN21)."""
+    removidas, anuladas = limpar_ficticias()
+    click.echo(
+        f"Limpeza concluída: {removidas} questão(ões) fictícia(s) removida(s) "
+        f"e {anuladas} anulada(s) por já possuírem respostas (RN21)."
+    )
 
 
 @click.command("criar-admin")

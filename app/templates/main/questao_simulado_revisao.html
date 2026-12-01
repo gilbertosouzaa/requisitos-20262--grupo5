@@ -78,12 +78,12 @@
       {% endif %}
 
       <!-- Enunciado -->
-      <div style="font-size: 1.05rem; line-height: 1.6;">
-        {{ questao.enunciado }}
+      <div class="enunciado-conteudo" style="font-size: 1.05rem; line-height: 1.6;">
+        {{ questao.enunciado | formatar_enunciado(imagens=questao.imagens) }}
       </div>
 
-      <!-- Imagem (arquivo ou placeholder se houver) -->
-      {% if questao.imagem_arquivo %}
+      <!-- Imagem legada ou placeholder (se houver) -->
+      {% if not questao.imagens and questao.imagem_arquivo %}
         <div style="margin: 16px 0;">
           <img src="{{ url_for('admin.uploaded_file', filename=questao.imagem_arquivo) }}"
                alt="{{ questao.imagem_descricao or 'Imagem da questão' }}"
@@ -107,7 +107,7 @@
                         border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px;">
               <div style="display: flex; gap: 12px; align-items: flex-start;">
                 <b style="width: 24px; font-size: 1.05rem;">{{ alt.letra }}</b>
-                <span style="flex: 1; font-size: 1rem;">{{ alt.texto }}</span>
+                <span style="flex: 1; font-size: 1rem;">{{ alt.texto | formatar_enunciado }}</span>
                 {% if is_correta %}
                   <span class="status-pill status-acertou" style="margin-left: auto;">Correta</span>
                 {% elif is_marcada %}
@@ -137,7 +137,7 @@
 
           <div style="border: 2px solid var(--color-border); border-radius: 10px; padding: 18px; background: #fdfdfd;">
             <strong style="display: block; font-size: 1.05rem; margin-bottom: 8px;">Padr&atilde;o de resposta esperado (INEP):</strong>
-            <div style="font-size: 0.95rem; line-height: 1.55; white-space: pre-wrap;">{{ questao.padrao_resposta or 'Padrão de resposta em elaboração.' }}</div>
+            <div style="font-size: 0.95rem; line-height: 1.55;">{{ questao.padrao_resposta | formatar_enunciado if questao.padrao_resposta else 'Padrão de resposta em elaboração.' }}</div>
           </div>
         </div>
       {% endif %}
@@ -151,8 +151,8 @@
               Comentário em elaboração. Em breve estará disponível.
             </p>
           {% else %}
-            <div style="font-size: 0.95rem; line-height: 1.55; white-space: pre-wrap;">
-              <strong>Por que a {{ questao.gabarito_oficial }} está correta:</strong> {{ questao.comentario_correta }}
+            <div style="font-size: 0.95rem; line-height: 1.55;">
+              <strong>Por que a {{ questao.gabarito_oficial }} está correta:</strong> {{ questao.comentario_correta | formatar_enunciado }}
             </div>
             {% if questao.comentario_fonte and questao.comentario_fonte.strip() %}
               <div style="font-size: 0.8125rem; color: var(--color-text-muted); border-top: 1px solid var(--color-border-subtle); padding-top: 8px; margin-top: 6px;">

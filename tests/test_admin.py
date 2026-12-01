@@ -512,7 +512,7 @@ def test_baixar_exemplo_csv(client):
     assert res.status_code == 200
     assert 'text/csv' in res.content_type
     texto = res.get_data(as_text=True)
-    assert 'ano,curso,numero,componente,area,tipo,enunciado' in texto
+    assert 'ano,curso,numero,rotulo,componente,area,tipo,enunciado' in texto
     assert 'Ciência da Computação' in texto
 
 

@@ -83,6 +83,7 @@ class Questao(db.Model):
     ano = db.Column(db.Integer, nullable=False)
     curso_id = db.Column(db.Integer, db.ForeignKey('curso.id'), nullable=True)
     numero = db.Column(db.Integer, nullable=False)
+    rotulo = db.Column(db.String(60), nullable=True)
     componente = db.Column(db.String(50), nullable=False)  # 'formacao_geral' | 'especifico'
     area = db.Column(db.String(100), nullable=False)
     tipo = db.Column(db.String(20), nullable=False)  # 'objetiva' | 'discursiva'
@@ -90,10 +91,11 @@ class Questao(db.Model):
     imagem_placeholder = db.Column(db.String(200), nullable=True)
     imagem_arquivo = db.Column(db.String(255), nullable=True)
     imagem_descricao = db.Column(db.String(255), nullable=True)
-    gabarito_oficial = db.Column(db.String(10), nullable=False)
+    gabarito_oficial = db.Column(db.String(10), nullable=True)
     comentario_correta = db.Column(db.Text, nullable=True)
     padrao_resposta = db.Column(db.Text, nullable=True)
     anulada = db.Column(db.Boolean, default=False, nullable=False)
+    origem = db.Column(db.String(20), default='manual', nullable=False)  # 'ficticia' | 'inep' | 'manual'
 
     # Metadados de Comentário e Auditoria
     comentario_status = db.Column(db.String(20), default='rascunho', nullable=False)  # 'rascunho' | 'publicado'
@@ -120,6 +122,19 @@ class Questao(db.Model):
         back_populates='questao',
         cascade='all, delete-orphan'
     )
+    imagens = db.relationship(
+        'QuestaoImagem',
+        back_populates='questao',
+        cascade='all, delete-orphan',
+        order_by='QuestaoImagem.ordem'
+    )
+
+    @property
+    def titulo_exibicao(self) -> str:
+        """Retorna o rótulo (ex.: 'Discursiva 3') quando existir, ou 'Questão N'."""
+        if self.rotulo and str(self.rotulo).strip():
+            return str(self.rotulo).strip()
+        return f"Questão {self.numero}"
 
     # RN02: toda questão tem ano, componente, área, tipo e gabarito oficial.
     # Curso é obrigatório somente para o Componente Específico (FG é comum a todos os cursos).
@@ -156,11 +171,28 @@ class Questao(db.Model):
     @validates('gabarito_oficial')
     def validate_gabarito_oficial(self, key, value):
         if not value or not str(value).strip():
+            if getattr(self, 'anulada', False):
+                return None
             raise ValueError("O gabarito oficial da questão é obrigatório.")
         return str(value).strip().upper()
 
     def __repr__(self):
         return f"<Questao {self.id}: ENADE {self.ano} Q{self.numero} ({self.componente})>"
+
+
+class QuestaoImagem(db.Model):
+    __tablename__ = 'questao_imagem'
+
+    id = db.Column(db.Integer, primary_key=True)
+    questao_id = db.Column(db.Integer, db.ForeignKey('questao.id'), nullable=False)
+    ordem = db.Column(db.Integer, nullable=False, default=1)
+    arquivo = db.Column(db.String(255), nullable=False)
+    descricao = db.Column(db.String(255), nullable=False)
+
+    questao = db.relationship('Questao', back_populates='imagens')
+
+    def __repr__(self):
+        return f"<QuestaoImagem {self.id}: Q{self.questao_id} #{self.ordem} ({self.arquivo})>"
 
 
 class Alternativa(db.Model):

@@ -1,0 +1,449 @@
+﻿ano,curso,numero,rotulo,componente,area,tipo,enunciado,alt_a,alt_b,alt_c,alt_d,alt_e,gabarito,padrao_resposta,anulada,origem,imagem
+2023,Engenharia de Computação,1,,formacao_geral,Políticas públicas e desigualdade,objetiva,"A fome e a insegurança alimentar, antigos problemas da sociedade, são agravados em regiões com elevados índices de desigualdade social. Propor soluções para esse quadro requer uma abordagem multidimensional, que possibilite a interação entre as dimensões sociais, culturais, políticas, econômicas e ambientais envolvidas na produção e na distribuição de alimentos.
+
+[FIGURA: fotos (Unicef/FAO)]
+
+Disponível em: https://news.un.org/pt/story/2022/05/1788102. Acesso em: 10 jun. 2023.
+
+Considerando o texto e as imagens apresentados, avalie as asserções a seguir e a relação proposta entre elas.
+I. A fome no mundo é um fenômeno biológico e sociológico inevitável.
+PORQUE
+II. A disponibilidade desigual de alimentos, o acirramento de conflitos geopolíticos, a formação de cadeias agrícolas globais e o aumento das catástrofes climáticas são fatores que impactam a segurança alimentar de um grande número de populações.
+A respeito dessas asserções, assinale a opção correta.","As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.","As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.","A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.","A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",As asserções I e II são proposições falsas.,D,,0,inep,2023_EC_questao_01.png
+2023,Engenharia de Computação,2,,formacao_geral,Políticas públicas e desigualdade,objetiva,"O crescimento das cidades promove o aumento da demanda por serviços de água tratada, esgotamento sanitário, manejo das águas pluviais, limpeza urbana e coleta de resíduos sólidos. No Brasil, o processo de urbanização ocorreu de forma rápida e desigual, o que resultou no agravamento de injustiças sociais e econômicas. Os serviços de saneamento básico considerados direitos humanos fundamentais não são acessíveis a uma parcela significativa da população, principalmente àquela em que se concentram os segmentos populacionais em situação de vulnerabilidade.
+O atendimento integral e universalizado junto às populações periféricas e em situação de vulnerabilidade constitui um grande desafio, por demandar políticas públicas e investimentos subsidiados e permanentes.
+Disponível em: https://www.periodicos.unimontes.br/index.php/verdegrande/ article/view/6018. Acesso em: 22 jun. 2023 (adaptado).
+
+Acerca do saneamento básico no Brasil, avalie as afirmações a seguir.
+I. A grave desigualdade social, evidenciada pela segregação nos espaços urbanos, é uma das barreiras para a universalização do acesso aos serviços de saneamento básico.
+II. O serviço de abastecimento de água no Brasil situa-se no mesmo patamar de fornecimento e de infraestrutura que o sistema de coleta e tratamento do esgoto.
+III. A universalização do acesso aos serviços de saneamento básico requer investimentos em políticas públicas e em tecnologias sociais que priorizem a democratização e o atendimento às populações em situação de vulnerabilidade.
+IV. O aumento da incidência de doenças transmitidas pela água resulta não somente da inadequação dos serviços de saneamento, mas também da precariedade das condições de moradia da população em situação de vulnerabilidade.
+É correto apenas o que se afirma em",I e II.,I e IV.,II e III.,"I, III e IV.","II, III e IV.",D,,0,inep,
+2023,Engenharia de Computação,3,,formacao_geral,Políticas públicas e desigualdade,objetiva,"Estudos realizados em 2021 pelo Fundo das Nações Unidas para a Infância (Unicef), em parceria com a Organização Mundial da Saúde (OMS), mostraram que, no Brasil, houve uma queda brusca da taxa de vacinação infantil nos últimos anos: entre 2017 e 2021, a taxa caiu de 93,1% para 71,49%, considerando-se crianças com menos de um ano de idade.
+Essa redução da cobertura vacinal deixa a população infantil muito vulnerável e exposta a doenças que já estavam praticamente erradicadas, tal como o sarampo, que em 2018 voltou a ser uma preocupação para os brasileiros. Além do sarampo, corre-se o risco de outras doenças voltarem a acometer as crianças, como a poliomielite, a meningite, a rubéola e a difteria.
+O gráfico a seguir mostra as taxas de vacinação infantil, em crianças menores de um ano de idade, no período de 2017 a 2021.
+
+[FIGURA: gráfico de vacinação 2017–2021]
+
+Disponível em: https://portal.fiocruz.br/noticia/vacinacao-infantil-sofre-queda-brusca-no-brasil. Acesso em: 23 de jun. 2023 (adaptado).
+
+Considerando as informações apresentadas no texto e no gráfico, assinale a opção correta.",O percentual de vacinação com o imunizante da poliomielite se manteve constante na maior parte do período de 2017 a 2021.,A baixa cobertura vacinal de crianças menores de um ano de idade é um dos indicadores de baixo desempenho das políticas públicas de atenção primária em saúde.,"A cobertura vacinal de crianças menores de um ano de idade foi muito variável, com alto índice vacinal da BCG e média cobertura da vacina tetraviral, no período de 2017 a 2021.","O aumento da taxa de vacinação infantil contra a febre amarela em 2021, em comparação com o índice registrado em 2017, revela que as campanhas de conscientização da população foram bem-sucedidas quanto ao alcance da meta de vacinação contra essa enfermidade.","A pandemia de Covid-19, ao ampliar a conscientização da população sobre a necessidade de manter alto índice vacinal para evitar o reaparecimento de doenças infectocontagiosas, contribuiu para o aumento da cobertura vacinal contra outras doenças, conforme indicado no gráfico.",B,,0,inep,2023_EC_questao_03.png
+2023,Engenharia de Computação,4,,formacao_geral,"Ciência, tecnologia e sociedade",objetiva,"TEXTO 1
+A Inteligência Artificial (IA) generativa é capaz de criar novos dados, únicos, que possibilitam aprender por conta própria, indo além do que a tecnologia tradicional proporciona, visto que esta precisa de intervenção humana. Um exemplo da IA generativa é o ChatGPT, que pode gerar imagens, músicas e textos completamente novos. Entre outras coisas, por meio da IA generativa, é possível elaborar modelos de previsão de testes clínicos, realizar a identificação de padrões em exames médicos e, ainda, auxiliar no diagnóstico de doenças.
+Disponível em: https://olhardigital.com.br/2023/07/12/internet-e-redes-sociais/ inteligencia-artificial-generativa-o-que-e- como-funciona-e-onde-usar/. Acesso em: 2 ago. 2023 (adaptado).
+
+TEXTO 2
+Acredita-se que a tecnologia de IA generativa será disruptiva e, portanto, capaz de alterar drasticamente a maneira como o ser humano se relaciona com as máquinas. O uso da IA generativa pode causar importante revolução no segmento de produção de conteúdo. Muitas dessas consequências poderão ser maléficas para diversos setores da sociedade. Além do mau uso dessa tecnologia e das questões éticas, avalia-se que ela pode agravar a desigualdade econômico-social, tanto entre nações quanto entre indivíduos da mesma nação.
+Disponível em: https://canaltech.com.br/inteligencia-artificial/o-que-e-ia-generativa/. Acesso em: 2 ago. 2023 (adaptado).
+
+Considerando os textos apresentados, é correto afirmar que a IA generativa",proporciona novos recursos de linguagem que geram tecnologias capazes de realizar interações próprias dos seres humanos.,"restringe o aprendizado ao que é legalmente estabelecido e útil ao ser humano, o que facilita seu modo de agir no mundo do conhecimento e do trabalho.",promove a igualdade econômico-social ao substituir o ser humano no exercício de profissões cujas atividades sejam repetitivas e exijam pouco conhecimento.,"gera pouco impacto socioeconômico em países com elevado desenvolvimento tecnológico, pois, neles, os processos de criação e inovação já estão bem consolidados.","estimula o desenvolvimento intelectual dos seres humanos, uma vez que ela assume parte do conhecimento, resolvendo problemas antes delegados apenas a especialistas.",A,,0,inep,
+2023,Engenharia de Computação,5,,formacao_geral,Direitos humanos e diversidade,objetiva,"Os seguintes ícones foram utilizados em um estudo realizado por um grupo de trabalho de monitoramento da relação das mulheres com a mobilidade urbana na cidade de São Paulo. Na pesquisa, perguntou-se às mulheres como elas se sentiam nas situações representadas por tais imagens. As respostas relativas a cada tipo de mobilidade urbana são apresentadas a seguir.
+
+[FIGURA: quadro de ícones de mobilidade]
+
+Coletivo Fórum Regional das Mulheres da Zona Norte, Rede MÁS, Sampapé! (2018). Relatório de Análises, Resultados e Recomendações. Projeto Mulheres Caminhantes! Auditoria de Segurança de Gênero e Caminhabilidade Terminal Santana, São Paulo, SP (adaptado).
+
+Considerando o estudo apresentado e relacionando o trabalho de monitoramento social das necessidades de mulheres no contexto urbano aos pressupostos do direito à cidade, avalie as afirmações a seguir.
+I. A predominância de comentários negativos indica o medo generalizado que as mulheres sentem ao se deslocarem ativamente pela cidade, inclusive quanto à percepção de seu corpo no espaço urbano.
+II. Os comentários negativos sobre os modos coletivos de transporte estão relacionados à lotação nesses meios e a situações de assédio, tendo sido o metrô avaliado como um espaço um pouco mais seguro para as mulheres, em comparação com outras formas de mobilidade.
+III. Os comentários negativos refletem a percepção das mulheres quanto ao perigo a que se expõem e sugerem que o medo relacionado à vulnerabilidade de gênero aponta para uma geografia particular nas cidades, em que os meios de transporte afetam os movimentos rotineiros das mulheres no espaço urbano.
+É correto o que se afirma em","I, apenas.","III, apenas.","I e II, apenas.","II e III, apenas.","I, II e III.",E,,0,inep,2023_EC_questao_05.png
+2023,Engenharia de Computação,6,,formacao_geral,Cultura e identidade,objetiva,"TEXTO 1
+Maria Bárbara tinha o verdadeiro tipo das velhas maranhenses criadas na fazenda. Tratava muito dos avós, quase todos portugueses. Quando falava dos pretos, dizia “os sujos” e, quando se referia a um mulato dizia “o cabra”. Maria Bárbara tinha grande admiração pelos portugueses, dedicava-lhes um entusiasmo sem limites, preferia-os em tudo aos brasileiros. Quando a filha foi pedida por Manuel Pedroso, então principiante no comércio da capital, ela dissera: “Bem! Ao menos tenho a certeza de que é branco!”
+AZEVEDO, A. O mulato. São Luís: Typografia o Paiz, 1881 (adaptado).
+TEXTO 2
+A morte brinca com balas nos dedos gatilhos dos meninos. Dorvi se lembrou do combinado, o juramento feito em voz uníssona, gritado sob o pipocar dos tiros:
+— A gente combinamos de não morrer!
+Balas enfeitam o coração da noite. Não gosto de filmes da tevê. Morre e mata de mentira. Aqui, não. Às vezes a morte é leve como a poeira. E a vida se confunde com um pó branco qualquer. Às vezes é uma fumaça adocicada enchendo o pulmão da gente.
+EVARISTO, C. Olhos d´agua. Rio de Janeiro: Pallas. Fundação Biblioteca Nacional, 2016 (adaptado).
+TEXTO 3
+
+[FIGURA: obra ""O Cria"", de Del Nunes]
+
+DEL NUNES. O Cria. Disponível em: https://www.instagram.com/p/CgCSOKegX4J/. Acesso em: 13 jun. 2023.
+
+O Cria é uma releitura da pintura “O Mestiço” de Cândido Portinari. Em sua obra, Del Nunes personifica a identidade do jovem brasileiro das periferias do Brasil. Oriundo de São Cristóvão, bairro periférico de Salvador, o artista transmite em suas produções a essência da cultura preta, cria e recria momentos do povo negro apagados pela história, divulgando-as nas redes sociais.
+
+A partir das informações apresentadas e tendo em vista a possibilidade das várias manifestações culturais estabelecerem relação com a construção da memória e a definição da identidade cultural de um povo, avalie as afirmações a seguir.
+I. Os trechos das obras apresentadas nos textos 1 e 2 e a ressignificação artística proposta no texto 3 resgatam uma reflexão acerca da condição histórica da maioria da população brasileira.
+II. Ao longo do processo histórico de constituição da identidade do povo brasileiro, o convívio cooperativo e cordial entre as diferentes culturas contribuiu para a integração e o respeito às diferenças étnicas e religiosas.
+III. A produção de conteúdo artístico que proponha a reflexão sobre a condição social da população negra provoca a quebra do silenciamento imposto pelo processo de segregação historicamente promovido pelo processo de colonização.
+IV. A arte expressa no texto 3, ao imitar uma obra clássica de Portinari, apresenta limitação na promoção do empoderamento da população afrodescendente, provocando um acirramento cultural. É correto apenas o que se afirma em",II.,IV.,I e III.,I e IV.,II e III.,C,,0,inep,2023_EC_questao_06.png
+2023,Engenharia de Computação,7,,formacao_geral,Direitos humanos e diversidade,objetiva,"No Brasil, os idosos têm sido cada vez mais obrigados a permanecer no trabalho formal ou informal, mesmo após a aposentadoria, visto que os recursos provenientes desta, na maioria dos casos, são insuficientes para a manutenção dos indivíduos. Um fator que pode ter agravado essa situação foi a aprovação da reforma previdenciária de 2019, que modificou as regras de idade e contribuição para o acesso ao direito ao benefício da aposentadoria. Tal mudança pode ter resultado em um número ainda maior de idosos que disputam com as populações jovens e com sistemas de automação, no mercado atual, o trabalho precarizado. Essa situação contribui para o acirramento do preconceito contra essa faixa etária, denominado etarismo.
+Considerando o texto apresentado, avalie as afirmações a seguir.
+I. O conceito de etarismo fundamenta-se no fato de os idosos terem capacidade de
+trabalho reduzida e imporem custo elevado à previdência social, o que compromete a sua sustentabilidade econômica.
+II. As ações legislativas que visem ao prolongamento do tempo de atuação da população idosa no mercado de trabalho devem ser acompanhadas por uma política de promoção da saúde e da qualidade de vida.
+III. As ações intergeracionais no mercado de trabalho têm como premissa o desenvolvimento de tecnologias que dotem o idoso de capacidade de trabalho equivalente à de seus colegas jovens. É correto o que se afirma em","II, apenas.","III, apenas.","I e II, apenas.","I e III, apenas.","I, II e III.",A,,0,inep,
+2023,Engenharia de Computação,8,,formacao_geral,Direitos humanos e diversidade,objetiva,"Recentemente, a população carcerária feminina do Brasil tornou-se a terceira maior do mundo. A situação do encarceramento feminino por tráfico de drogas e outras situações que circundam o assunto foi tema de discussão da Secretaria de Políticas sobre Drogas do Ministério da Justiça e Segurança Pública (Senad/MJSP), em seminário realizado em abril de 2023. O evento contou com a participação de 23 países. Segundo os dados apresentados pela Senad, a incidência penal sobre drogas no Brasil é uma das principais causas de prisão de mulheres, chegando a 54% dos casos de encarceramento, contra 28% dos homens, índice que impacta em aspectos como maternidade e primeira infância.
+Disponível em: https://www.gov.br/mj/pt-br/assuntos/noticias/senad-discute-situacao-de-mulheres-encarceradas- no-contexto-de-drogas-no-brasil. Acesso em: 15 jun. 2023 (adaptado).
+
+Acerca do tema apresentado, avalie as asserções a seguir e a relação proposta entre elas.
+I. A maioria das mulheres envolvidas em atividades do tráfico encontra-se em posições hierarquicamente inferiores, sendo classificadas como “mulas e aviões”, o que revela a reprodução, no mercado ilegal, da divisão sexual do trabalho observada no mercado formal.
+PORQUE
+II. O sistema penal agrava a situação de vulnerabilidade das mulheres encarceradas, seja pela invisibilização com que as trata, seja por meio da violência institucional que reproduz a violência estrutural das relações sociais patriarcais.
+A respeito dessas asserções, assinale a opção correta.","As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.","As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.","A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.","A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",As asserções I e II são proposições falsas.,B,,0,inep,
+2023,Engenharia de Computação,9,,formacao_geral,"Ciência, tecnologia e sociedade",objetiva,"A sociedade do século XXI não é mais uma sociedade disciplinar, mas, sim, uma sociedade do desempenho. Os seus habitantes também não se chamam mais sujeitos de obediência, mas, sim, sujeitos de desempenho e produção. São empresários de si mesmos.
+BYUNG-CHUL HAN. Sociedade do Cansaço. Petrópolis: Vozes, 2015 (adaptado).
+
+Considerando o texto apresentado, avalie as afirmações a seguir.
+I. Os recursos tecnológicos, como notificações de mensagens em tempo real e controle da velocidade de áudio em redes de mensagens, são fatores que podem contribuir para a precarização das relações de trabalho na sociedade contemporânea.
+II. As medidas pessoais de proteção à saúde mental e de promoção da qualidade de vida incluem a desativação de aplicativos e mecanismos de notificações instantâneas, bem como a fixação de horários para uso profissional e uso recreativo das tecnologias digitais.
+III. As medidas públicas de prevenção das doenças e dos danos sociais associados ao uso excessivo dos recursos tecnológicos de comunicação envolvem estímulos ao letramento digital, à alfabetização midiática e à regulamentação do uso de plataformas digitais no ambiente de trabalho.
+É correto o que se afirma em","I, apenas.","III, apenas.","I e II, apenas.","II e III, apenas.","I, II e III.",E,,0,inep,
+2023,Engenharia de Computação,10,,especifico,Circuitos Elétricos e Eletrônica,objetiva,"Os resistores são dispositivos utilizados com finalidade de limitar a corrente elétrica em um circuito elétrico. Eles conseguem desempenhar essa função por apresentarem a propriedade da resistência elétrica, que é a capacidade de um corpo se opor à passagem de corrente elétrica. Diversos materiais podem ser utilizados como resistores, tais como níquel-cromo, carbono e grafite.
+Diante disso, considere uma situação hipotética em que seja preciso construir resistores cilíndricos na forma da figura a seguir, a fim de serem utilizados em um circuito de corrente contínua que possui tensão igual a 12 V. Na figura, L representa o comprimento do material e A representa a área de seção transversal.
+
+[FIGURA: resistor cilíndrico]
+
+Observe, também, a tabela a seguir, a qual especifica características de três tipos de materiais utilizados para fabricação dos resistores hipotéticos, como a resistividade ρ, o comprimento L e a área A.
+
+Material | ρ (ohm·mm²/m) | L (m) | A (mm²)
+Carbono | 40,00 | 1,00 | 2,50
+Grafite | 13,00 | 1,50 | 1,50
+Níquel-cromo | 1,10 | 5,00 | 0,50
+
+Com base nessas informações, é correto afirmar que, a fim de se obter a configuração de resistores viável para se ter uma corrente menor do que 300 mA, é preciso utilizar apenas",2 resistores de grafite em série.,3 resistores de carbono em série.,2 resistores de grafite em paralelo.,2 resistores de carbono em paralelo.,3 resistores de níquel-cromo em série.,B,,0,inep,2023_EC_questao_10.png
+2023,Engenharia de Computação,11,,especifico,Redes de Computadores,objetiva,"O protocolo de roteamento interno OSPF (open shortest path first) representa um
+sistema autônomo (SA) como um grafo ponderado, em que roteadores são os vértices, conexões entre os roteadores são as arestas e atrasos nas conexões são os pesos. No OSPF, a identificação de cada conexão e seu respectivo atraso são passados de roteador em roteador até que todos os roteadores formem uma base de dados com o grafo que descreve o SA. O OSPF utiliza uma versão distribuída do algoritmo de caminhos mínimos de Dijkstra para computar as melhores rotas para todos os possíveis destinos e para produzir as tabelas de rotas para cada roteador. Cada rota computada é a que apresenta o menor valor para a soma dos atrasos nas conexões usadas na rota entre a rede de origem e a rede de destino.
+Disponível em: https://memoria.rnp.br/newsgen/9705/n1-1.html. Acesso em: 1 mar. 2023 (adaptado).
+
+Acerca do protocolo OSPF e com base nas informações apresentadas no texto, avalie as afirmações a seguir.
+I. Quando há diferentes caminhos possíveis entre uma origem e um destino, a rota selecionada é a que apresenta o menor número de conexões.
+II. Há uma instância da base de dados relativa a conexões e a atrasos, formando o grafo que descreve o SA em cada roteador que compõe o SA.
+III. O algoritmo de Dijkstra é executado por um único roteador dentro do SA e a tabela de rotas resultante é passada para todos os roteadores no SA.
+IV. Para todos os roteadores dentro de um SA, há a necessidade de tráfego de informações acerca de atrasos e de conexões entre roteadores.
+É correto apenas o que se afirma em",I e III.,II e III.,II e IV.,"I, II e IV.","I, III e IV.",C,,0,inep,
+2023,Engenharia de Computação,12,,especifico,Matemática Discreta,objetiva,"Uma relação R em um conjunto S é uma relação de equivalência se ela satisfizer todas as propriedades a seguir:
+1. Reflexividade. Para todo a ∈ S, a R a;
+2. Simetria. Para todos a, b ∈ S, a R b ⇔ b R a;
+3. Transitividade. Para todos a, b, c ∈ S, se a R b e b R c, então, a R c.
+Uma partição de um conjunto S é uma coleção de subconjuntos disjuntos não vazios, cuja união é igual a S. Se R é uma relação de equivalência em um conjunto S e se x ∈ S, denota-se por [x] o conjunto de todos os elementos relacionados a x em S e chama-se esse conjunto de classe de equivalência de x.
+GERSTING, J. L. Fundamentos matemáticos para a ciência da computação: um tratamento moderno de matemática discreta. 5. ed. Rio de Janeiro: LTC, 2008 (adaptado).
+
+A partir dessas informações, considere que, em um cluster computacional, haja 10 computadores com configurações de hardware diferentes. Os administradores desse cluster pretendem desenvolver um algoritmo de escalonamento de tarefas que mantenha processos de uma mesma aplicação sendo executados em máquinas semelhantes, mesmo com estruturas arquiteturais distintas. Assim, os administradores fizeram uma tabela relacionando os computadores. Essa tabela foi montada considerando pares de computadores. Dessa forma, dois computadores do cluster fazem parte de uma linha na tabela se possuem alguma característica semelhante, ou seja, se apresentam algum tipo de relacionamento (por exemplo, quantidade de memória ou de núcleos de processamento semelhantes). Obviamente, apesar de não estar evidente na tabela, um computador também tem relação consigo mesmo. Os computadores estão numerados de 1 até 10 e a tabela resultante pode ser vista a seguir. Computadores com características semelhantes (pares): 1–5, 2–8, 5–7, 7–10, 2–9, 3–4, 10–1, 5–10, 7–1, 9–8.
+
+Com base nesse cenário e no conceito de relações de equivalência, assinale a opção correta.",A relação descrita pela tabela é uma relação de equivalência.,"A relação descrita pela tabela apresenta a propriedade de simetria, mas não a de transitividade.","A relação descrita pela tabela apresenta a propriedade de transitividade, mas não a de simetria.","O subconjunto de computadores representados pelos números 1, 3, 5, 7 e 10 forma uma classe de equivalência.","O subconjunto de computadores representados pelos números 2, 3, 4, 8 e 9 forma uma classe de equivalência.",A,,0,inep,
+2023,Engenharia de Computação,13,,especifico,Circuitos Elétricos e Eletrônica,objetiva,"Uma forma sistemática de analisar circuitos elétricos de qualquer tamanho, visando à simulação em computadores, consiste em representá-los por meio de grafos. Essa representação implica a substituição dos elementos do ramo do circuito por uma conexão orientada (arco) e de nós do circuito por vértices, resultando em um grafo orientado. A orientação dos arcos coincide com a orientação dos sentidos de referência associados de tensão e corrente, adotados pela convenção passiva. Grafos são ditos conexos se existir, ao menos, um caminho entre quaisquer dois nós. Corte refere-se a um conjunto de arcos que, se removido, divide o grafo (tornando-o desconexo). A lei de Kirchoff das correntes, usando a nomenclatura de grafos, pode ser enunciada como “para qualquer rede de parâmetros concentrados e para qualquer de seus cortes, a soma algébrica de todas as correntes através dos arcos do corte é zero.”
+Disponível em: http://www.peb.ufrj.br/. Acesso em: 16 jun. 2023 (adaptado).
+
+A figura a seguir representa um circuito elétrico e o seu grafo equivalente.
+
+[FIGURA: circuito e grafo equivalente]
+
+Após aplicar a lei de Kirchoff das correntes para os cortes X = {1, 4, 5}, Y = {1, 2, 3, 5} e Z = {1, 4, 3, 6}, assinale a opção que apresenta equações válidas para a soma algébrica das correntes em dois desses cortes.",I1 + I4 - I5 = 0 e I1 + I2 + I3 - I5 = 0,I1 + I4 + I5 = 0 e I1 + I2 + I3 + I5 = 0,I1 + I4 + I5 = 0 e I1 + I3 + I4 - I6 = 0,I1 + I2 - I3 - I5 = 0 e I1 + I3 + I4 - I6 = 0,I1 + I2 - I3 - I5 = 0 e I1 - I3 + I4 - I6 = 0,D,,0,inep,2023_EC_questao_13.png
+2023,Engenharia de Computação,14,,especifico,Algoritmos e Programação,objetiva,"Uma lista pode ser dividida em duas partes: o primeiro elemento (a cabeça da lista) e os demais elementos (sua cauda). Por exemplo, em uma lista de inteiros [1, 2, 3, 4], a cabeça dessa lista é o valor inteiro 1, enquanto sua cauda é a lista de inteiros [2, 3, 4]. Uma lista vazia é representada por [].
+O código a seguir define duas funções descritas em uma linguagem de programação funcional que manipulam listas de inteiros. A função enade recebe uma lista de inteiros e produz uma nova lista de inteiros. A função auxiliar é chamada pela função enade e possui dois parâmetros: um número inteiro e uma lista de inteiros. Essa função produz uma lista de inteiros.
+```
+enade :: [Int] -> [Int]
+enade [] = []
+enade (cabeca:cauda) = auxiliar cabeca (enade cauda)
+auxiliar :: Int -> [Int] -> [Int]
+auxiliar x [] = [x]
+auxiliar x (cabeca:cauda)
+  | (x `mod` 2 == 0) = x:cabeca:cauda
+  | otherwise = cabeca:auxiliar x cauda
+```
+
+Considerando o código apresentado, é correto afirmar que se a função enade for executada recebendo como parâmetro de entrada a lista [1, 2, 3, 4, 5, 6, 7, 8], o resultado será",[].,"[2, 4, 6, 8].","[1, 2, 3, 4, 5, 6, 7, 8].","[2, 4, 6, 8, 1, 3, 5, 7].","[2, 4, 6, 8, 7, 5, 3, 1].",E,,0,inep,
+2023,Engenharia de Computação,15,,especifico,Algoritmos e Programação,objetiva,"Memory leak, ou vazamento de memória, é um problema que ocorre em sistemas computacionais quando uma parte da memória, alocada para uma determinada operação, não é liberada quando se torna desnecessária. Na linguagem C, esse tipo de problema é quase sempre relacionado ao uso incorreto das funções malloc( ) e free( ). Esse erro de programação pode levar a falhas no sistema se a memória for completamente consumida.
+A partir dessas informações, assinale a opção que apresenta um trecho com memory leak.","void f( ){
+void *s;
+s = malloc(50);
+free(s);
+}","int f( ){
+float *a;
+return 0;
+}","int f(char *data){
+void *s;
+s = malloc(50);
+int size = strlen(data);
+if (size > 50)
+return(-1);
+free(s);
+return 0;
+}","int *f(int n){
+int *num = malloc(sizeof(int)*n);
+return num;
+}
+int main(void){
+int *num;
+num = f(10);
+free(num);
+return 0;
+}","void f(int n){
+char *m = malloc(10);
+char *n = malloc(10);
+free(m);
+m = n;
+free(m);
+free(n);
+}",C,,0,inep,
+2023,Engenharia de Computação,16,,especifico,Sistemas Embarcados,objetiva,"Na programação de sistemas embarcados, algumas posições de memória servem para diferentes propósitos, não apenas para armazenar valores. Em algumas dessas memórias, cada um dos bits possui um significado diferente, sendo necessário manipulá-los individualmente ou em pequenos grupos. Por isso, o conhecimento da álgebra booliana, bem como dos operadores utilizados para realizar operações binárias nas linguagens de programação, é essencial para o desenvolvimento desse tipo de sistema.
+ALMEIDA, R. M.; MORAES, C. H. V.; SERAPHIM, T. F. P. Programação de Sistemas Embarcados: desenvolvendo software para microcontroladores em linguagem C. Rio de Janeiro: Elsevier, 2016 (adaptado).
+
+A partir dessas informações, observe o código apresentado a seguir, escrito na linguagem C, que faz uso de operações binárias sobre variáveis inteiras.
+```
+#include <stdio.h>
+int main()
+{
+  int a, b;
+  int x, y, z;
+  scanf(""%d %d"", &a, &b);
+  x = a; y = b; z = a + b;
+  while (a) {
+    x = x | b;
+    y = y ^ a;
+    z = z & (a+b);
+    a = a >> 1;
+    b = b << 1;
+  }
+  printf (""%d %d %d\n"", x, y, z);
+  return 0;
+}
+```
+
+Após a chamada desse programa, caso o usuário entre com os valores 10 e 1, nessa ordem, qual será, exatamente, o valor da saída do programa?","10
+1   0","10
+1   11","11
+11  11","15
+12  2","15
+13  0",E,,0,inep,
+2023,Engenharia de Computação,17,,especifico,Algoritmos e Programação,objetiva,"Dada uma sequência de caracteres S = s1, s2, ..., sn, uma subsequência de S é dada pela remoção de zero ou mais caracteres de S. Formalmente, a sequência X = x1, x2, ..., xk é subsequência de S se existe uma sequência crescente de índices i1, ..., ik de S, tal que xj = Sij para todo j = 1, 2, ..., k. Define-se, também, um prefixo da sequência S com comprimento i parai = 0, ..., n, como Si = s1, s2, ..., si.
+O problema da Subsequência Comum Mais Longa (LCS) e suas variações, definido a seguir, pode ser utilizado em análise de textos e em bioinformática. O problema da LCS pressupõe duas sequências de caracteres A = a1, a2, ..., an e B = b1, b2, ..., bm, de comprimentos n e m, respectivamente. Dadas essas duas sequências, é preciso encontrar uma sequência de maior comprimento possível que seja, simultaneamente, subsequência de A e de B.
+A partir dessas informações, considere que Z = z1, z2, ..., zk seja uma LCS das sequências A e B. Em relação ao problema da LCS, avalie as afirmações a seguir.
+I. Se an = bm, então zk = an, zk = bm e Zk-1 é uma LCS de An-1 e Bm-1.
+II. Se an ≠ bm e zk ≠ an, então Z é uma LCS de An-1 e B.
+III. Seja lcs(i,j) o comprimento da LCS entre Ai e Bj. Para i, j > 0, se ai ≠ b j, então lcs(i,j) = min{lcs(i, j-1), lcs(i-1, j)}.
+IV. Seja lcs(i,j) o comprimento da LCS entre Ai e Bj. Para i, j > 0, se ai = bj, então lcs(i,j) = lcs(i-1,j-1)+1.
+É correto apenas o que se afirma em",I e III.,I e IV.,II e III.,"I, II e IV.","II, III e IV",D,,0,inep,
+2023,Engenharia de Computação,18,,especifico,Estruturas de Dados,objetiva,"Vetores de tamanho dinâmico são muito utilizados como estruturas de dados para armazenar listas e tabelas de dispersão (tabelas hash). Essa representação permite que o número máximo de elementos a ser inserido não precise ser pré-determinado. Uma técnica para implementar vetores de tamanho dinâmico é aquela que dobra o tamanho do vetor quando o número de itens a ser armazenado ultrapassa o tamanho atual do vetor. Essa operação requer uma alocação de memória para conter o vetor com o dobro do tamanho atual e a realização de cópia dos elementos para o novo vetor. Com base nessas informações, considere uma lista linear implementada com um vetor dinâmico. Assuma que todos os itens inseridos na lista tenham o mesmo tamanho e que o vetor tenha tamanho inicial para comportar apenas 1 item.
+Considerando uma sequência de n inserções no final dessa lista, o tempo médio por inserção e o tempo total gasto para executar todas as n operações são, respectivamente, da ordem de",Θ(log n) e Θ(n log n).,Θ(1) e Θ(n).,Θ(1) e Θ(n²).,Θ(n) e Θ(n²).,Θ(√n) e Θ(n^(3/2)).,B,,0,inep,
+2023,Engenharia de Computação,19,,especifico,Compiladores e Linguagens Formais,objetiva,"É chamado de compilação o processo de conversão do código escrito pelo programador para um arquivo binário que o computador consegue executar. Esse processo é realizado por um programa chamado compilador. Entre as diversas tarefas de um compilador, destaca-se a de identificar os possíveis erros sintáticos e semânticos. Com base nessas informações, considere uma linguagem de programação em que a sintaxe de uma operação aritmética seja dada pela seguinte gramática livre de contexto:
+S → var = E; | var = E; S
+E → E + E | E - E | E * E | E/E | E(E) | var
+Inspirado nessa gramática, um profissional submete a seguinte sentença ao compilador dessa linguagem de programação:
+a = a / (b - b);
+Com base na gramática da linguagem de programação e acerca do processo de análise sintática e semântica da sentença proposta pelo profissional, é correto afirmar que",a gramática gera a sentença apresentada e o erro presente na expressão está fora do escopo das análises sintática e semântica.,"a gramática gera a sentença apresentada, porém o analisador semântico transmitirá uma mensagem de erro.","o analisador léxico transmitirá uma mensagem de erro, pois a gramática não gera a sentença apresentada.","o analisador semântico transmitirá uma mensagem de erro, pois a gramática não gera a sentença apresentada.","a gramática gera a sentença apresentada, porém o analisador léxico transmitirá uma mensagem de erro.",B,,0,inep,
+2023,Engenharia de Computação,20,,especifico,Sistemas Distribuídos,objetiva,"Computação em nuvem representa um conceito relativo ao compartilhamento de recursos, tais como capacidade de processamento, armazenamento, comunicação de dados e pessoal qualificado para manter sistemas computacionais disponíveis na internet. Quando esse compartilhamento constitui um serviço disponível para qualquer pessoa, o serviço é conhecido como nuvem pública. Quando as mesmas tecnologias são empregadas para uma única empresa, não permitindo que terceiros utilizem parte dos recursos, temos uma nuvem privada.
+Considerando as vantagens que o gerente de uma empresa espera obter na contratação de um serviço de nuvem pública, avalie as afirmações a seguir.
+I. Um serviço de nuvem pública proporciona a redução de custos operacionais, pois é possível dimensionar a necessidade desses recursos com base na demanda, visto que há momentos em que a empresa precisa de mais recursos e há momentos em que ela precisa de menos recursos.
+II. Um serviço de nuvem pública gera aumento da velocidade de execução do software e de acesso ao software a partir de qualquer localidade, pois a nuvem pública garante acesso rápido em qualquer parte do mundo, o que contrasta com um servidor localizado na cidade da empresa.
+III. Um serviço de nuvem pública viabiliza a redução do investimento inicial com equipamentos, com infraestrutura e com pessoal para iniciar a operação, visto que torna possível adiar a instalação desses recursos na empresa até que a operação se demonstre economicamente viável.
+IV. Um serviço de nuvem pública propicia aumento de segurança da informação, pois as rotinas de segurança são responsabilidade do administrador da nuvem pública, não do contratante, o que contrasta com um servidor localizado dentro da empresa.
+É correto apenas o que se afirma em",I e II.,I e III.,II e IV.,"I, III e IV.","II, III e IV.",B,,0,inep,
+2023,Engenharia de Computação,21,,especifico,Interação Humano-Computador,objetiva,"A fim de melhorar a qualidade de vida de seus cidadãos e de criar eficiência nos serviços e nas operações urbanas, um grupo de vereadores de uma pequena cidade decidiu fazer algumas propostas de lei que, se aprovadas e devidamente implementadas, tendem a aproximar a cidade do conceito de “cidade inteligente” por meio da implementação de novos sistemas de software. O grupo de vereadores, preocupado com acessibilidade, consultou especialistas da área de interação humano-computador (IHC) e levantou informações a respeito de fundamentos de acessibilidade em IHC. Entre eles, estão os seguintes:
+Fundamento 1. Um produto ou serviço é equitativo quando é projetado de modo que possa atender a todos os usuários, independentemente de suas habilidades físicas, sensoriais ou cognitivas.
+Fundamento 2. Um produto ou serviço deve ter informações perceptíveis, o que pode envolver o uso de recursos como, por exemplo, texto alternativo para imagens ou contrastes de cores suficientes para usuários com deficiências visuais ou com daltonismo.
+Considerando esse contexto, avalie as afirmações a seguir.
+I. Uma lei que prevê que semáforos devem exibir ícones universais associados a cada uma de suas cores está relacionada ao Fundamento 1.
+II. Ainda que esteja relacionado à acessibilidade em IHC, o Fundamento 1 deixa de tratar da inclusão de pessoas cegas.
+III. Dado que a cidade possui uma página na web para a obtenção de informações, uma lei que preveja a existência de telas digitais públicas que permitam o acesso às informações disponibilizadas é suficiente para caracterizar a aplicação do Fundamento 2. É correto o que se afirma em","I, apenas.","II, apenas.","I e III, apenas.","II e III, apenas.","I, II e III.",A,,0,inep,
+2023,Engenharia de Computação,22,,especifico,Banco de Dados,objetiva,"Considere um banco de dados relacional formado por três tabelas, conforme é apresentado na figura a seguir. As chaves primárias das tabelas cliente e funcionario são chaves estrangeiras da tabela pessoa.
+
+[FIGURA: diagrama das tabelas cliente, funcionario e pessoa]
+
+A partir dessas informações, considere que se queira realizar uma consulta que liste o nome e o saldo devedor de um subconjunto dos clientes. Essa consulta tem por objetivo encontrar clientes que são funcionários e que possuem saldo devedor maior do que seu salário.
+Com base nessas informações, assinale a opção que apresenta corretamente a consulta SQL, em ordem crescente por saldo devedor.","SELECT * FROM cliente as c INNER JOIN pessoa as p, funcionario as
+f WHERE c.saldo_devedor > f.salario AND c.id_cliente=p.id_pessoa
+AND f.id_funcionario=p.id_pessoa ORDER BY c.saldo_devedor ASC","SELECT p.nome, c.saldo_devedor FROM cliente as c, pessoa as p WHERE
+c.saldo_devedor > f.salario AND c.id_cliente=p.id_pessoa AND
+f.id_funcionario=p.id_pessoa ORDER BY c.saldo_devedor DESC","SELECT p.nome, c.saldo_devedor FROM cliente as c, pessoa as p,
+funcionario as f WHERE c.saldo_devedor < f.salario AND
+c.id_cliente=p.id_pessoa AND f.id_funcionario=p.id_pessoa ORDER BY
+c.saldo_devedor ASC","SELECT p.nome, c.saldo_devedor FROM cliente as c LEFT OUTER JOIN
+pessoa as p on c.id_cliente=p.id_pessoa LEFT OUTER JOIN funcionario
+as f on p.id_pessoa=f.id_funcionario WHERE c.saldo_devedor >
+f.salario ORDER BY f.salario, c.saldo_devedor ASC","SELECT p.nome, c.saldo_devedor FROM cliente as c RIGHT OUTER JOIN
+pessoa as p ON c.id_cliente=p.id_pessoa RIGHT OUTER JOIN funcionario
+as f on p.id_pessoa=f.id_funcionario WHERE c.saldo_devedor >
+f.salario ORDER BY c.saldo_devedor ASC",E,,0,inep,2023_EC_questao_22.png
+2023,Engenharia de Computação,23,,especifico,Circuitos Elétricos e Eletrônica,objetiva,"As figuras a seguir representam dois circuitos que possuem a finalidade de construção de filtros para sinais analógicos.
+
+[FIGURA: Figuras 1 e 2: circuitos com amplificadores operacionais]
+
+Considerando que os amplificadores operacionais apresentados são ideais, avalie as afirmações a seguir.
+I. Existe uma faixa de frequências na qual a impedância de entrada do circuito da Figura 1 é inferior à do circuito da Figura 2.
+II. Ambos os circuitos realizam a função de filtro passa-baixa de primeira ordem.
+III. A frequência de corte de ambos os filtros é igual.
+É correto o que se afirma em","I, apenas.","II, apenas.","I e III, apenas.","II e III, apenas.","I, II e III.",A,,0,inep,2023_EC_questao_23.png
+2023,Engenharia de Computação,24,,especifico,Sistemas Embarcados,objetiva,"Um determinado sistema embarcado possui uma porta paralela de 8 bits, na qual cada pino pode ser configurado individualmente como interface de entrada ou de saída. A direção de cada pino da porta é definida pelo bit correspondente do registrador de direção de 8 bits PORT_DIR da seguinte forma:
+valor 0 para configuração como entrada e valor 1 para configuração como saída.
+Os bits de entrada da porta são armazenados no registrador PORT_IN e os bits de saída da porta são armazenados no registrador PORT_OUT, ambos de 8 bits. Os pinos que correspondem ao nibble (conjunto de 4 bits) menos significativo da porta de I/O são conectados aos seguintes dispositivos externos: alarme (SPK1), chave 2 (CH2), LED (LED1) e chave 1 (CH1), conforme a figura a seguir.
+
+[FIGURA: esquema dos pinos P3 a P0]
+
+Considere que uma tensão VDD na porta corresponda ao valor lógico 1 e que uma tensão próxima a 0 V corresponda ao valor lógico 0.
+Com base nas informações apresentadas e no esquema da figura, avalie as afirmações a seguir.
+I. O nibble menos significativo do registrador PORT_DIR deverá ser carregado com o valor 9 (decimal) pelo software do sistema para configuração adequada da porta de I/O.
+II. Quando ambas as chaves (1 e 2) estiverem fechadas simultaneamente, o registrador PORT_IN possuirá o valor binário X1X0 no nibble menos significativo (X significa irrelevante).
+III. Para acionar o alarme e o LED, simultaneamente, o registrador PORT_OUT deverá ser carregado com o valor binário 1X0X no nibble menos significativo (X significa irrelevante). É correto o que se afirma em","I, apenas.","II, apenas.","I e III, apenas.","II e III, apenas.","I, II e III.",D,,0,inep,2023_EC_questao_24.png
+2023,Engenharia de Computação,25,,especifico,Sistemas Digitais,objetiva,"Os sistemas digitais são componentes essenciais em uma ampla variedade de aplicações, desde dispositivos eletrônicos portáteis até sistemas de controle industrial. Um dos principais aspectos do projeto desse tipo de sistema é a descrição do circuito em uma Hardware Description Language (HDL), como Verilog ou VHDL. Essas linguagens permitem descrever o comportamento e a estrutura do circuito de forma abstrata, viabilizando a síntese e a simulação do sistema.
+Um exemplo de circuito sequencial é o contador de 4 bits assíncrono, mostrado na figura a seguir, o qual foi implementado utilizando flip-flops JK.
+
+[FIGURA: contador de 4 bits com flip-flops JK]
+
+Nesse contexto, considere que um engenheiro proponha as duas traduções desse circuito em Verilog e VHDL, equivalentes entre si, conforme observado a seguir.
+Verilog:
+//-----------------------------------------------
+```
+module contador_4bits (
+   input wire clk,
+   input wire reset,
+   output reg [1:0] count
+);
+   always @(posedge clk or posedge reset) begin
+      if (reset)
+         count <= 0;
+      else
+         count <= count + 1;
+   end
+endmodule
+```
+
+//-----------------------------------------------
+
+VHDL:
+//-----------------------------------------------
+```
+library ieee;
+use ieee.std_logic_1164.all;
+
+entity contador_4bits is
+   port (
+     clk : in std_logic;
+     reset : in std_logic;
+     count : out integer range 0 to 3
+ );
+end entity contador_4bits;
+
+architecture behavioral of contador_4bits is
+begin
+   process(clk, reset)
+  variable q : integer range 0 to 3;
+  begin
+     if reset = '1' then
+   q := 0;
+     elsif rising_edge(clk) then
+   q := q + 1;
+     end if;
+  count <= q;
+  end process;
+end architecture behavioral;
+```
+
+//-----------------------------------------------
+Considerando as informações apresentadas, avalie as asserções a seguir e a relação proposta entre elas.
+I. Qualquer um dos códigos corresponde ao circuito contador de 4 bits mostrado na figura.
+PORQUE
+II. Ao atingir o valor máximo da contagem, o valor da saída será zerado no próximo ciclo de clock e o processo será reiniciado.
+A respeito dessas asserções, assinale a opção correta.","As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.","As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.","A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.","A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",As asserções I e II são proposições falsas.,D,,0,inep,2023_EC_questao_25.png
+2023,Engenharia de Computação,26,,especifico,Sistemas Operacionais,objetiva,"Considere um cenário em que um computador seja organizado com múltiplos processadores, os quais compartilham a mesma memória RAM. Cada processador possui múltiplos núcleos. Nesse arranjo, o sistema operacional permite múltiplas threads, as quais podem ser dinamicamente alocadas para execução em diferentes núcleos e processadores.
+A partir das informações apresentadas nessa situação, assinale a opção correta.",Sistemas com múltiplos processadores devem alocar a mesma quantidade de memória RAM para cada processador do arranjo.,"Como há múltiplos processadores, são desnecessários os semáforos, uma vez que não há acessos concorrentes a recursos compartilhados.","Como a exclusão mútua não é possível em arquitetura de múltiplos processadores, apenas uma aplicação pode ser executada de cada vez, mas com múltiplas threads.",Os processos que possuem múltiplas threads em execução são mantidos por meio de funções da biblioteca no código da aplicação e dispensam serviços do sistema operacional.,"Dados trocados durante a comunicação entre processos podem ser armazenados nas áreas de memória compartilhada, mas o acesso a essas áreas é intermediado pelo sistema operacional.",E,,0,inep,
+2023,Engenharia de Computação,27,,especifico,Sistemas Operacionais,objetiva,"A técnica de virtualização de hardware consiste em emular um computador no qual a camada de software é executada sem que detalhes do computador físico e de seus componentes sejam expostos. Em um ambiente de computação distribuída, a técnica pode ser útil para que o sistema operacional e os softwares do usuário sejam executados em uma máquina virtual com características permanentes, em conformidade com o que foi projetado, verificado e validado, mesmo que um computador físico diferente seja empregado.
+Com base nesse contexto, é correto afirmar que","adquirir licenças de software do usuário no volume de uma licença para cada computador físico, o que favorece a economia de licenças, pois softwares em máquinas virtuais não correspondem a cópias extras.","utilizar um computador com capacidade extra de comunicação de dados para favorecer o seu desempenho, pois um sistema distribuído em máquinas virtuais consome mais recursos de rede do que o mesmo sistema distribuído sendo executado em um computador físico.","utilizar um computador com capacidade extra de memória principal para favorecer o seu desempenho, pois um sistema distribuído em máquinas virtuais requer mais espaço de memória física do que o mesmo sistema distribuído sendo executado em um computador físico.","adquirir computadores físicos com processadores similares para favorecer a compatibilidade, pois sistemas distribuídos fortemente acoplados compartilham recursos intensamente, funcionando de forma mais eficiente em máquinas virtuais quando os computadores físicos são compatíveis.","adquirir dispositivos de armazenamento físico com, pelo menos, o dobro da capacidade do dispositivo virtual a ser usado a fim de favorecer a disponibilidade, pois os sistemas operacionais da máquina virtual e da máquina física devem ter espaço equivalente de dados para que exista o mapeamento direto entre o dispositivo virtual e o dispositivo físico.",C,,0,inep,
+2023,Engenharia de Computação,28,,especifico,Sistemas Operacionais,objetiva,"Alguns sistemas com memória virtual utilizam uma técnica chamada de paginação. Nesses sistemas, existe um conjunto de endereços de memória, denominados endereços virtuais, que são gerados durante a execução dos programas, com o uso de indexação, de registradores-base, de registradores-segmento ou de outras técnicas. Um endereço virtual é dividido em número de página virtual e deslocamento. O número de página virtual é usado como índice dentro da tabela de páginas para encontrar o quadro correspondente. O endereço físico de memória é a concatenação entre o endereço do quadro com o deslocamento do endereço virtual.
+Um mecanismo denominado TLB (do inglês, translation lookaside buffer), tipicamente implementado em hardware, fornece auxílio durante a atividade de mapeamento de endereços virtuais para endereços físicos sem passar pela tabela de página. A função do TLB é agilizar o processo de tradução de endereços lógicos para físicos.
+TANENBAUM, A. S. Sistemas Operacionais Modernos. 3. ed. São Paulo: Pearson Prentice Hall, 2009 (adaptado).
+
+Com relação à memória paginada, avalie as asserções a seguir e a relação proposta entre elas.
+I. Quando um processo é escalonado para execução, tanto a MMU (Memory Management Unit) quanto o TLB são reconfigurados para o novo processo.
+PORQUE
+II. Para livrar-se de resíduos do processo executado anteriormente, a tabela de páginas do novo processo deve tornar-se a tabela atual, o que, em geral, é feito por meio da cópia da tabela ou de um ponteiro para ela em registradores em hardware.
+A respeito dessas asserções, assinale a opção correta.","As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.","As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.","A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.","A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",As asserções I e II são proposições falsas.,A,,0,inep,
+2023,Engenharia de Computação,29,,especifico,Inteligência Artificial,objetiva,"Considere que uma equipe de engenheiros projete um sistema robótico para reciclagem de resíduos sólidos, o qual utiliza visão computacional para separar objetos de plástico e de vidro. Com o objetivo de automatizar o processo de classificação, opta-se pela técnica support vector machine (SVM). No método SVM, i é o índice do vetor suporte (1 ≤ i ≤ 5), w é o coeficiente angular (peso) e b é o coeficiente linear (polarização) da reta de separação. O par ordenado (x, y) é a saída do sistema de Visão Computacional que representa os vetores de características dos supostos materiais, plástico ou vidro, com classificação normalizada em f (i) ∈ {-1, +1} . A separação linear do material é resultado da diferença entre os pontos P1 = w.x + b e P2 = y, conforme a equação a seguir.
+f(i) = +1, se w·xᵢ + b − yᵢ ≥ 0
+f(i) = −1, se w·xᵢ + b − yᵢ < 0
+
+O pseudocódigo apresentado a seguir foi projetado para solucionar o problema de classificação com valores de w e b obtidos a partir de um conjunto de dados de treinamento.
+```
+Início
+      w <- 0.4
+      b <- 2.7
+      para i de 1 até 5 faça
+            yr <- w * x[i] + b
+            se yr - y[i] > 0 então
+            f[i] <- 1
+            senão
+            f[i] <- -1
+           fimse
+      fimpara
+      para i de 1 até 5 faça
+             se f[i] = -1 então
+              escreva(""Plástico"")
+             senão
+              escreva(""Vidro"")
+      fimse
+   fimpara
+Fim
+```
+
+Observe a seguinte tabela com dados de teste.
+i | 1 | 2 | 3 | 4 | 5
+x | 3 | 6 | 4 | 5 | 1
+y | 7 | 6 | 4 | 3 | 2
+
+Considerando essas informações, assinale a opção que apresenta a classificação correta da sequência dos materiais na saída do algoritmo.","Plástico, Vidro, Vidro, Plástico, Vidro.","Plástico, Plástico, Vidro, Vidro, Vidro.","Plástico, Vidro, Plástico, Vidro, Vidro.","Plástico, Plástico, Plástico, Vidro, Vidro.","Plástico, Vidro, Vidro, Plástico, Plástico.",B,,0,inep,
+2023,Engenharia de Computação,30,,especifico,Arquitetura de Computadores,objetiva,"Considere que, para melhorar o desempenho de sistemas computacionais, projetistas de hardware decidam aumentar o número de processadores em vez de aumentar a frequência de clock. Dessa forma, surge a necessidade de utilizar softwares que explorem o paralelismo. Um problema típico encontrado no desenvolvimento desse tipo de software é a dependência de dados. Nesse contexto, considere que dois processadores precisem realizar, simultaneamente, o acesso a uma mesma matriz A.
+
+Com base nas informações apresentadas, com relação aos trechos de código em linguagem C apresentados a seguir, assinale a opção que apresenta uma situação de conflito de dados.","Processador 1:
+int a = &A[0][0];
+Processador 2:
+int b = &A[0][0];","Processador 1:
+*A[0][0] = 10;
+Processador 2:
+*A[0][1] = 20;","Processador 1:
+*A[0][0] = 10;
+Processador 2:
+int b = &A[0][0];","Processador 1:
+int a = &A[0][0];
+Processador 2:
+*A[0][0] = 20;","Processador 1:
+*A[0][0] = 10;
+Processador 2:
+*A[0][0] = 20;",E,,0,inep,
+2023,Engenharia de Computação,31,,especifico,Processamento de Sinais e Controle,objetiva,"Um sinal em tempo contínuo pode ser processado, a partir de suas amostras, por um sistema que opere em tempo discreto. Para isso, é importante manter a taxa de amostragem do sinal suficientemente alta para permitir a reconstrução do sinal original sem erro ou com um erro dentro de uma dada tolerância.
+LATHI, B. P. Sinais e Sistemas Lineares, 2. ed., Porto Alegre: Bookman, 2007 (adaptado).
+
+Nesse contexto, considerando o teorema da amostragem, avalie as asserções a seguir e a relação proposta entre elas.
+I. Para que um sinal contínuo seja reconstruído a partir de suas amostras é necessário que ele possua um espectro em frequência limitado e que a frequência de amostragem seja maior do que duas vezes a largura de faixa do sinal.
+PORQUE
+II. Na situação proposta, o espectro do sinal amostrado, será limitado em frequência, o que permitirá a reconstrução do sinal original antes da amostragem.
+A respeito dessas asserções, assinale a opção correta.","As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.","As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.","A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.","A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",As asserções I e II são proposições falsas.,C,,0,inep,
+2023,Engenharia de Computação,32,,especifico,Algoritmos e Programação,objetiva,"Suponha que uma empresa de transportes deseje calcular uma rota de Manaus para São Paulo utilizando a estratégia da busca gulosa, técnica de busca local que seleciona a melhor alternativa disponível a cada passo. Observe, a seguir, um grafo de conexão de cidades até o destino final e o quadro com estimativas de distância de São Paulo até as demais cidades do grafo.
+
+[FIGURA: grafo de cidades e quadro de distâncias]
+Distâncias estimadas até São Paulo: Manaus 2 693 km; Porto Velho 2 464 km; Macapá 2 665 km; Belém 2 463 km; Palmas 1 489 km; Cuiabá 1 326 km; Goiânia 809 km; São Paulo 0 km.",Manaus → Macapá → São Paulo,Manaus → Porto Velho → Cuiabá → Goiânia → São Paulo,Manaus → Porto Velho → Palmas → Goiânia → São Paulo,Manaus → Macapá → Belém → Palmas → Goiânia → São Paulo,Manaus → Macapá → Belém → Palmas → Porto Velho → Cuiabá → Goiânia → São Paulo,B,,0,inep,2023_EC_questao_32.png
+2023,Engenharia de Computação,33,,especifico,Processamento de Sinais e Controle,objetiva,"Considere que uma empresa planeje desenvolver um sistema de controle automático para manter, em um ambiente industrial, a temperatura constante por meio de um controlador proporcional-integral-derivativo (PID). O controlador PID pode ser implementado em qualquer linguagem que possua estruturas de dados adequadas para a manutenção do histórico e da taxa de mudança do sinal de erro.
+Considerando essa situação, avalie as afirmações a seguir.
+I. A implementação do componente Integral requer a soma de todos os erros acumulados desde o início da operação do sistema, o que torna necessário o uso de uma estrutura de dados do tipo fila.
+II. A parte Proporcional do controlador PID é implementada ao ajustar, proporcionalmente, a variável de controle à diferença entre a temperatura desejada e a temperatura atual.
+III. Uma pilha é adequada para o componente Derivativo, pois a taxa de mudança do erro é calculada apenas com a amostra mais recente e a anterior do sinal de erro. É correto o que se afirma em","I, apenas.","II, apenas.","I e III, apenas.","II e III, apenas.","I, II e III.",D,,0,inep,
+2023,Engenharia de Computação,34,,especifico,Redes de Computadores,objetiva,"Cada roteador em redes de computadores precisa implementar alguma estratégia de enfileiramento para controlar como os pacotes são armazenados em buffer enquanto esperam para serem transmitidos, independentemente do mecanismo de alocação de recursos. O algoritmo de enfileiramento aloca tanto largura de banda, ao transmitir pacotes, quanto espaço de buffer, ao decidir quais pacotes são descartados.
+PETERSON, L. L.; DAVIE, B. S. Redes de Computadores: uma abordagem de sistemas. Rio de Janeiro: Elsevier, 2013 (adaptado).
+
+Considerando as informações apresentadas, avalie as afirmações a seguir.
+I. O algoritmo FIFO (First-In, First-Out) é adequado para situações em que o tráfego de dados com rajadas de longa duração provoca descarte de pacotes.
+II. O algoritmo de enfileiramento justo ponderado (WFQ, do inglês Weighted Fair Queuing) permite definir um peso para cada fila, definindo quantos bits são transmitidos sempre que o roteador atender a uma determinada fila.
+III. O algoritmo de enfileiramento por prioridade (PQ, do inglês Priority Queuing) evita que uma fila de menor prioridade fique indefinidamente sem ser atendida (starvation), utilizando o algoritmo Round-Robin para servir a todas as filas.
+IV. Os roteadores que implementam o algoritmo de detecção antecipada aleatória (RED, do inglês Random Early Detection) mantêm a média acumulada do tamanho de suas filas e, quando esse tamanho ultrapassa, em algum enlace, um determinado limiar, uma fração dos pacotes é descartada aleatoriamente.
+É correto apenas o que se afirma em",I e III.,I e IV.,II e IV.,"I, II e III.","II, III e IV.",C,,0,inep,
+2023,Engenharia de Computação,35,,especifico,Redes de Computadores,objetiva,"O TCP (Transmission Control Protocol) e o UDP (User Datagram Protocol) são opções frequentemente usadas em sistemas distribuídos para realizar transferência de dados entre máquinas, ainda que não sejam os únicos protocolos que funcionam com base no protocolo IP (Internet Protocol). Com relação a esses protocolos, avalie as afirmações a seguir.
+I. O protocolo TCP é usado para implementar o mecanismo de sockets utilizado em sistemas distribuídos, como mecanismo de troca de mensagens confiável.
+II. O protocolo UDP é mais eficiente do que o protocolo TCP quanto ao tempo de envio de dados entre os nós de um sistema distribuído, pois gera menor overhead.
+III. O protocolo UDP é uma escolha adequada para fluxos de dados em tempo real,
+especialmente daqueles dados que admitem perda ou corrupção de parte de seu conteúdo, tais como vídeos ou voz.
+É correto o que se afirma em","II, apenas.","III, apenas.","I e II, apenas.","I e III, apenas.","I, II e III.",E,,0,inep,
+2023,Engenharia de Computação,36,,especifico,Arquitetura de Computadores,objetiva,"A análise de desempenho de sistemas computacionais é uma atividade crítica para identificar gargalos, otimizar recursos e garantir a eficiência do hardware e do software utilizados.
+Nesse contexto, a respeito do impacto de desempenho gerado pelo número de threads e de núcleos de processamento em hardware e em software, assinale a opção correta.","O desempenho do sistema aumenta de maneira linear em relação ao aumento do número de
+threads e de núcleos de processamento.","O número de threads tem um impacto direto no desempenho do sistema, enquanto a influência do número de núcleos de processamento é insignificante.",O desempenho do sistema é afetado positivamente pelo aumento do número de threads e de núcleos de processamento até um certo limite dependente da aplicação.,"O número de núcleos de processamento tem um impacto direto no desempenho do sistema,
+independentemente do número de threads utilizado.","O número de threads e de núcleos de processamento não possui relação direta com o desempenho do sistema, pois esse resultado é determinado, exclusivamente, por técnicas e por algoritmos utilizados no software.",C,,0,inep,
+2023,Engenharia de Computação,37,,especifico,Segurança da Informação,objetiva,"A segurança de sistemas de computação é uma preocupação crescente devido à constante
+evolução das ameaças e das vulnerabilidades presentes no ambiente digital. Garantir a integridade, a confidencialidade e a disponibilidade de dados e de recursos é essencial para proteger os sistemas e as informações sensíveis. A segurança abrange, também, aspectos como autenticação, controle de acesso, criptografia, detecção e prevenção de intrusões, entre outros mecanismos de proteção. A respeito da segurança de sistemas de computação, avalie as afirmações a seguir.
+I. A criptografia é um mecanismo que permite detectar a vulnerabilidade dos dados, tornando-os ilegíveis para usuários não autorizados.
+II. A auditoria de segurança é o processo de verificação de identidade de um usuário ou de um sistema, garantindo que apenas entidades confiáveis tenham acesso aos recursos.
+III. O controle de acesso consiste em definir e em gerenciar as permissões de usuários e de sistemas para acessar recursos e para realizar operações específicas.
+IV. A detecção e a prevenção de intrusão são técnicas utilizadas para identificar atividades maliciosas em um sistema e para tomar medidas a fim de evitar a ocorrência dessas atividades. É correto apenas o que se afirma em",I e II.,I e IV.,III e IV.,"I, II e III.","II, III e IV.",C,,0,inep,
+2023,Engenharia de Computação,38,,especifico,Sistemas Distribuídos,objetiva,"Os sistemas distribuídos consistem em múltiplos componentes de software que se comunicam e que cooperam entre si para realizar tarefas complexas. Um padrão arquitetural comumente utilizado em sistemas distribuídos é o de microsserviços, o qual divide o sistema em componentes independentes e escaláveis, cada um executando sua própria funcionalidade específica. Essa abordagem facilita a manutenção, o teste e a escalabilidade do sistema como um todo.
+Em relação a esse tema, qual dos seguintes benefícios é associado à arquitetura de microsserviços em sistemas distribuídos?",Capacidade de escalabilidade.,Garantia de consistência de dados.,Melhor desempenho de processamento.,Menor consumo de recursos de hardware.,Redução da complexidade de comunicação entre os componentes.,A,,0,inep,

@@ -42,8 +42,8 @@ document.addEventListener('DOMContentLoaded', function () {
         label.classList.add('selected');
       }
 
-      // Habilita o botão Confirmar resposta se usuário autenticado
-      if (btnConfirmar && autenticado) {
+      // Habilita o botão Confirmar resposta se usuário autenticado e questão não anulada
+      if (btnConfirmar && autenticado && btnConfirmar.getAttribute('data-anulada') !== '1') {
         btnConfirmar.disabled = false;
       }
     });

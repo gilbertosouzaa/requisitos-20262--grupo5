@@ -171,7 +171,7 @@
           {% for q in questoes %}
             <a class="question-item" href="{{ url_for('main.detalhe_questao', id=q.id, **request.args) }}">
               <div class="question-item-header">
-                <span class="question-num">Quest&atilde;o {{ q.numero }}</span>
+                <span class="question-num">{{ q.titulo_exibicao }}</span>
                 <span class="tag">{{ q.ano }}</span>
                 <span class="tag">{% if q.componente == 'formacao_geral' %}Formação Geral{% else %}Específico{% endif %}</span>
                 <span class="tag">{{ q.area }}</span>

@@ -3,7 +3,14 @@ from flask import Flask
 from config import Config
 from app.extensions import db, bcrypt, login_manager, csrf
 from app.models import Usuario
-from app.seed import init_db_command, seed_command, criar_admin_command, seed_historico_command
+from app.seed import (
+    init_db_command,
+    seed_command,
+    criar_admin_command,
+    seed_historico_command,
+    limpar_ficticias_command,
+)
+from app.services.formatacao import formatar_enunciado
 
 def create_app(config_class=Config):
     app = Flask(__name__)
@@ -46,10 +53,14 @@ def create_app(config_class=Config):
     app.register_blueprint(main_bp)
     app.register_blueprint(admin_bp)
 
+    # Registra filtro Jinja
+    app.jinja_env.filters['formatar_enunciado'] = formatar_enunciado
+
     # Registra comandos CLI
     app.cli.add_command(init_db_command)
     app.cli.add_command(seed_command)
     app.cli.add_command(criar_admin_command)
     app.cli.add_command(seed_historico_command)
+    app.cli.add_command(limpar_ficticias_command)
 
     return app

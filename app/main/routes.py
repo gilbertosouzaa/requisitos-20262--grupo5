@@ -6,6 +6,7 @@ from app.main import main_bp
 from app.auth import login_required
 from app.extensions import db
 from app.models import Questao, Curso, Alternativa, RespostaEstudo, Simulado, SimuladoQuestao, SimuladoResposta, utc_now
+from app.services.formatacao import formatar_enunciado
 from app.services.desempenho import (
     calcular_resumo_geral,
     calcular_evolucao_semanal,
@@ -346,6 +347,10 @@ def responder_questao_form(id):
         flash("Faça login para salvar suas respostas e ver a correção.", "aviso")
         return redirect(url_for('auth.login', next=request.path))
 
+    if questao.anulada:
+        flash("Questão anulada pelo INEP — não há gabarito oficial.", "aviso")
+        return redirect(url_for('main.detalhe_questao', id=id))
+
     alternativa = request.form.get('alternativa')
     texto_resposta = request.form.get('texto_resposta', '').strip()
 
@@ -394,6 +399,12 @@ def responder_questao_api(id):
             'erro': 'login_necessario',
             'login_url': login_url
         }), 401
+
+    if questao.anulada:
+        return jsonify({
+            'sucesso': False,
+            'erro': 'Questão anulada pelo INEP — não há gabarito oficial.'
+        }), 400
 
     data = request.get_json(silent=True) or {}
     alternativa = data.get('alternativa')
@@ -450,7 +461,7 @@ def responder_questao_api(id):
 def discussao_questao(id):
     """Página 'Em construção' para o fórum de discussão da questão."""
     questao = db.session.get(Questao, id)
-    num_txt = f"Questão {questao.numero} · ENADE {questao.ano}" if questao else f"Questão {id}"
+    num_txt = f"{questao.titulo_exibicao} · ENADE {questao.ano}" if questao else f"Questão {id}"
     return render_template(
         'main/discussao_em_construcao.html',
         titulo=f"Discussão — {num_txt}",
@@ -795,14 +806,17 @@ def api_simulado_get(id):
             'id': q.id,
             'ordem': sq.ordem,
             'numero': q.numero,
+            'rotulo': q.rotulo,
+            'titulo_exibicao': q.titulo_exibicao,
             'ano': q.ano,
             'componente': q.componente,
             'area': q.area,
             'tipo': q.tipo,
             'enunciado': q.enunciado,
+            'enunciado_html': str(formatar_enunciado(q.enunciado, imagens=q.imagens)),
             'imagem_placeholder': q.imagem_placeholder,
             'alternativas': [
-                {'letra': alt.letra, 'texto': alt.texto}
+                {'letra': alt.letra, 'texto': alt.texto, 'texto_html': str(formatar_enunciado(alt.texto))}
                 for alt in q.alternativas
             ]
         })
@@ -981,6 +995,7 @@ def resultado_simulado(id):
             linhas_tabela.append({
                 'ordem': sq.ordem,
                 'numero': q.numero,
+                'titulo_exibicao': q.titulo_exibicao,
                 'questao_id': q.id,
                 'area': q.area,
                 'tipo': q.tipo,
@@ -1003,6 +1018,7 @@ def resultado_simulado(id):
             discursivas_lista.append({
                 'ordem': sq.ordem,
                 'numero': q.numero,
+                'titulo_exibicao': q.titulo_exibicao,
                 'questao_id': q.id,
                 'componente': 'Formação Geral' if q.componente == 'formacao_geral' else 'Específico',
                 'respondida': tem_texto
@@ -1011,6 +1027,7 @@ def resultado_simulado(id):
             linhas_tabela.append({
                 'ordem': sq.ordem,
                 'numero': q.numero,
+                'titulo_exibicao': q.titulo_exibicao,
                 'questao_id': q.id,
                 'area': q.area,
                 'tipo': q.tipo,

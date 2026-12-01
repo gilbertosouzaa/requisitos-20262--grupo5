@@ -2,7 +2,7 @@
 
 {% set ativo = "questoes" %}
 
-{% block title %}Questão {{ questao.numero }} · ENADE {{ questao.ano }} — Apoio ENADE{% endblock %}
+{% block title %}{{ questao.titulo_exibicao }} · ENADE {{ questao.ano }} — Apoio ENADE{% endblock %}
 
 {% block content %}
 <div class="container" style="padding-top: 24px; padding-bottom: 60px; display: flex; flex-direction: column; gap: 16px;">
@@ -10,18 +10,26 @@
   <nav aria-label="Trilha de navegação" class="breadcrumb-trail">
     <a href="{{ url_for('main.questoes', **dict(request.args)) }}">Banco de quest&otilde;es</a>
     <span>&rsaquo;</span>
-    <span>Quest&atilde;o {{ questao.numero }} &middot; ENADE {{ questao.ano }}</span>
+    <span>{{ questao.titulo_exibicao }} &middot; ENADE {{ questao.ano }}</span>
   </nav>
 
   <div class="questao-layout">
     <!-- Coluna Principal -->
     <article class="questao-main" id="artigo-questao" data-questao-id="{{ questao.id }}" data-tipo="{{ questao.tipo }}" data-autenticado="{{ 'true' if current_user.is_authenticated else 'false' }}">
       <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
-        <h1 style="margin: 0; font-size: 1.75rem;">Quest&atilde;o {{ questao.numero }}</h1>
+        <h1 style="margin: 0; font-size: 1.75rem;">{{ questao.titulo_exibicao }}</h1>
         {% if questao.anulada %}
           <span class="tag tag-anulada">Anulada pelo INEP</span>
         {% endif %}
       </div>
+
+      {% if questao.anulada %}
+        <div class="alert-box" role="status" style="margin: 4px 0; border: 1.5px solid #1a1a1a; background: #f5f5f5;">
+          <div>
+            <strong>Questão anulada pelo INEP — não há gabarito oficial.</strong>
+          </div>
+        </div>
+      {% endif %}
 
       <!-- Container do Banner de Resultado (T07b) -->
       <div id="container-faixa-resultado" {% if not modo_correcao %}style="display: none;"{% endif %}>
@@ -74,12 +82,12 @@
           <details class="details-box" id="details-enunciado">
             <summary>Ver enunciado</summary>
             <div style="margin-top: 14px; font-size: 1.05rem; line-height: 1.6;">
-              <p style="white-space: pre-line; margin-bottom: 12px;">{{ questao.enunciado }}</p>
-              {% if questao.imagem_arquivo %}
+              {{ questao.enunciado | formatar_enunciado(imagens=questao.imagens) }}
+              {% if not questao.imagens and questao.imagem_arquivo %}
                 <div style="margin: 14px 0;">
                   <img src="{{ url_for('admin.uploaded_file', filename=questao.imagem_arquivo) }}" alt="{{ questao.imagem_descricao or 'Imagem da questão' }}" style="max-width: 100%; height: auto; border: 1px solid var(--color-border); border-radius: 8px;">
                 </div>
-              {% elif questao.imagem_placeholder %}
+              {% elif not questao.imagens and questao.imagem_placeholder %}
                 <div class="placeholder-box" style="min-height: 140px; margin: 12px 0;">
                   [ {{ questao.imagem_placeholder }} ]
                 </div>
@@ -88,12 +96,12 @@
           </details>
         {% else %}
           <div id="enunciado-direto" style="font-size: 1.05rem; line-height: 1.6;">
-            <p style="white-space: pre-line; margin-bottom: 12px;">{{ questao.enunciado }}</p>
-            {% if questao.imagem_arquivo %}
+            {{ questao.enunciado | formatar_enunciado(imagens=questao.imagens) }}
+            {% if not questao.imagens and questao.imagem_arquivo %}
               <div style="margin: 14px 0;">
                 <img src="{{ url_for('admin.uploaded_file', filename=questao.imagem_arquivo) }}" alt="{{ questao.imagem_descricao or 'Imagem da questão' }}" style="max-width: 100%; height: auto; border: 1px solid var(--color-border); border-radius: 8px;">
               </div>
-            {% elif questao.imagem_placeholder %}
+            {% elif not questao.imagens and questao.imagem_placeholder %}
               <div class="placeholder-box" style="min-height: 140px; margin: 12px 0;">
                 [ {{ questao.imagem_placeholder }} ]
               </div>
@@ -115,13 +123,13 @@
               {% set marcada = (ultima_resposta and ultima_resposta.alternativa_marcada == alt.letra) %}
               {% set eh_correta = (alt.letra == questao.gabarito_oficial) %}
 
-              <label class="alt-choice {% if modo_correcao %}disabled {% if eh_correta %}correct-alt{% elif marcada and not eh_correta %}user-wrong-alt{% else %}other-alt{% endif %}{% elif marcada %}selected{% endif %}"
+              <label class="alt-choice {% if modo_correcao %}disabled {% if eh_correta %}correct-alt{% elif marcada and not eh_correta %}user-wrong-alt{% else %}other-alt{% endif %}{% elif questao.anulada %}disabled{% elif marcada %}selected{% endif %}"
                      id="alt-label-{{ alt.letra }}">
                 <input type="radio" name="alternativa" value="{{ alt.letra }}"
                        {% if marcada %}checked{% endif %}
-                       {% if modo_correcao %}disabled{% endif %}>
+                       {% if modo_correcao or questao.anulada %}disabled{% endif %}>
                 <span class="alt-letter">{{ alt.letra }}</span>
-                <span class="alt-text">{{ alt.texto }}</span>
+                <span class="alt-text">{{ alt.texto | formatar_enunciado }}</span>
 
                 <!-- Marcadores de correção (T07b) -->
                 {% if modo_correcao %}
@@ -141,6 +149,7 @@
             {% endfor %}
           </fieldset>
 
+          {% if not questao.anulada %}
           <!-- Ações antes de responder (T07a) -->
           <div id="acoes-responder" class="sticky-confirm-bar" style="margin-top: 18px; display: {% if modo_correcao %}none{% else %}flex{% endif %}; flex-wrap: wrap; gap: 14px; align-items: center;">
             {% if current_user.is_authenticated %}
@@ -161,13 +170,15 @@
               {% endif %}
             </span>
           </div>
+          {% endif %}
 
         {% else %}
           <!-- Questão Discursiva (RF07) -->
           <div id="campo-discursiva" style="display: flex; flex-direction: column; gap: 10px;">
             <label class="form-label" for="texto_resposta" style="font-size: 1rem;">Sua resposta</label>
-            <textarea class="form-control" id="texto_resposta" name="texto_resposta" rows="8" placeholder="Escreva aqui a sua resposta para a quest&atilde;o discursiva…" {% if modo_correcao %}disabled{% endif %}>{{ (ultima_resposta.texto_resposta if ultima_resposta else '') }}</textarea>
+            <textarea class="form-control" id="texto_resposta" name="texto_resposta" rows="8" placeholder="Escreva aqui a sua resposta para a quest&atilde;o discursiva…" {% if modo_correcao or questao.anulada %}disabled{% endif %}>{{ (ultima_resposta.texto_resposta if ultima_resposta else '') }}</textarea>
 
+            {% if not questao.anulada %}
             <div id="acoes-responder-disc" class="sticky-confirm-bar" style="margin-top: 10px; display: {% if modo_correcao %}none{% else %}flex{% endif %}; flex-wrap: wrap; gap: 14px; align-items: center;">
               {% if current_user.is_authenticated %}
                 <button type="submit" class="btn btn-primary" id="btn-confirmar-disc">
@@ -182,6 +193,7 @@
                 </span>
               {% endif %}
             </div>
+            {% endif %}
           </div>
         {% endif %}
       </form>
@@ -192,7 +204,7 @@
         {% if questao.tipo == 'discursiva' and modo_correcao %}
           <section class="gabarito-card" style="background-color: #fafafa;">
             <h2 style="font-size: 1.25rem; margin: 0;">Padr&atilde;o de resposta esperado (INEP)</h2>
-            <div style="font-size: 0.95rem; line-height: 1.6; white-space: pre-line;">{{ questao.padrao_resposta }}</div>
+            <div style="font-size: 0.95rem; line-height: 1.6;">{{ questao.padrao_resposta | formatar_enunciado }}</div>
           </section>
         {% endif %}
 
@@ -203,18 +215,18 @@
 
             {% if questao.comentario_status == 'publicado' and questao.comentario_correta %}
               <div id="comentario-correta-conteudo">
-                <p style="margin: 0; line-height: 1.5;">
-                  <strong>Por que a {{ questao.gabarito_oficial }} está correta:</strong> {{ questao.comentario_correta }}
-                </p>
+                <div style="margin: 0; line-height: 1.5;">
+                  <strong>Por que a {{ questao.gabarito_oficial }} está correta:</strong> {{ questao.comentario_correta | formatar_enunciado }}
+                </div>
               </div>
 
               <div id="comentarios-erro-conteudo" style="display: flex; flex-direction: column; gap: 6px; margin-top: 8px;">
                 {% set erros_visiveis = [] %}
                 {% for alt in questao.alternativas %}
                   {% if alt.letra != questao.gabarito_oficial and alt.comentario_erro and alt.comentario_erro.strip() %}
-                    <span style="font-size: 0.95rem; line-height: 1.45;">
-                      <strong>{{ alt.letra }}</strong> &mdash; {{ alt.comentario_erro }}
-                    </span>
+                    <div style="font-size: 0.95rem; line-height: 1.45;">
+                      <strong>{{ alt.letra }}</strong> &mdash; {{ alt.comentario_erro | formatar_enunciado }}
+                    </div>
                   {% endif %}
                 {% endfor %}
               </div>

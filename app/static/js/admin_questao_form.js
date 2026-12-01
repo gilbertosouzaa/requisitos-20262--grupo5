@@ -134,6 +134,28 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // --------------------------------------------------------------------------
+  // 3b. Múltiplas imagens adicionais
+  // --------------------------------------------------------------------------
+  const btnAddImgExtra = document.getElementById('btn-add-imagem-extra');
+  const listaImgsExtras = document.getElementById('lista-imagens-extras');
+  if (btnAddImgExtra && listaImgsExtras) {
+    btnAddImgExtra.addEventListener('click', () => {
+      const row = document.createElement('div');
+      row.style.display = 'grid';
+      row.style.gridTemplateColumns = 'repeat(auto-fit, minmax(220px, 1fr))';
+      row.style.gap = '12px';
+      row.style.padding = '10px';
+      row.style.border = '1px dashed var(--color-border)';
+      row.style.borderRadius = '8px';
+      row.innerHTML = `
+        <input type="file" name="imagens_novas" accept="image/png, image/jpeg" class="form-control" style="padding: 6px 10px;">
+        <input type="text" name="imagens_novas_descricoes" class="form-control" placeholder="Descrição da imagem (obrigatória)">
+      `;
+      listaImgsExtras.appendChild(row);
+    });
+  }
+
+  // --------------------------------------------------------------------------
   // 4. Checklist RN02 em Tempo Real
   // --------------------------------------------------------------------------
   const chkAno = document.getElementById('chk-ano');

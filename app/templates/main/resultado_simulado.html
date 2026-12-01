@@ -84,12 +84,12 @@
           {% if d.respondida %}
             <a href="{{ url_for('main.revisao_questao_simulado', id=simulado.id, questao_id=d.questao_id) }}"
                style="display: flex; justify-content: space-between; align-items: center; border: 1.5px solid #555555; border-radius: 8px; padding: 10px 14px; text-decoration: none; color: inherit; background: #ffffff;">
-              <span>Quest&atilde;o {{ d.numero }} &middot; {{ d.componente }}</span>
+              <span>{{ d.titulo_exibicao }} &middot; {{ d.componente }}</span>
               <strong style="font-size: 0.875rem;">Comparar &rsaquo;</strong>
             </a>
           {% else %}
             <div style="display: flex; justify-content: space-between; align-items: center; border: 1.5px dashed var(--color-border-subtle); border-radius: 8px; padding: 10px 14px; color: var(--color-text-muted); background: var(--color-bg-subtle); font-size: 0.875rem;">
-              <span>Quest&atilde;o {{ d.numero }} &middot; {{ d.componente }} (em branco)</span>
+              <span>{{ d.titulo_exibicao }} &middot; {{ d.componente }} (em branco)</span>
               <a href="{{ url_for('main.revisao_questao_simulado', id=simulado.id, questao_id=d.questao_id) }}" style="font-weight: 600;">Ver padr&atilde;o &rsaquo;</a>
             </div>
           {% endif %}
@@ -129,7 +129,7 @@
           {% for r in linhas_tabela %}
             <tr class="linha-questao"
                 data-situacao="{% if r.situacao == 'Acertou' %}acertou{% elif r.situacao == 'Errou' %}errou{% elif r.situacao == 'Em branco' %}em_branco{% else %}respondida{% endif %}">
-              <td data-label="Questão"><strong>{{ r.numero }}</strong></td>
+              <td data-label="Questão"><strong>{{ r.titulo_exibicao }}</strong></td>
               <td data-label="Área">{{ r.area }}</td>
               <td data-label="Sua resposta">{{ r.sua_resposta }}</td>
               <td data-label="Gabarito">{{ r.gabarito }}</td>

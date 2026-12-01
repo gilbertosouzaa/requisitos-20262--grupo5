@@ -72,8 +72,8 @@
     <!-- Cabeçalho da Questão -->
     <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline;">
       <h1 id="q-titulo" style="margin: 0; font-size: 1.5rem;">
-        Quest&atilde;o <span id="q-ordem">{{ ordem_atual }}</span>
-        <span class="text-muted" style="font-weight: 400; font-size: 1.15rem;">de {{ total_questoes }}</span>
+        <span id="q-titulo-rotulo">{{ q_atual.titulo_exibicao }}</span>
+        <span class="text-muted" style="font-weight: 400; font-size: 1.15rem;">(<span id="q-ordem">{{ ordem_atual }}</span> de {{ total_questoes }})</span>
       </h1>
       <span id="q-subtitulo" class="text-muted" style="font-size: 0.9375rem;">
         {% if q_atual.componente == 'formacao_geral' %}Forma&ccedil;&atilde;o Geral{% else %}Componente Espec&iacute;fico{% endif %} &middot;
@@ -83,8 +83,8 @@
     </div>
 
     <!-- Enunciado -->
-    <div id="q-enunciado" style="font-size: 1.05rem; line-height: 1.6;">
-      {{ q_atual.enunciado }}
+    <div id="q-enunciado" class="enunciado-conteudo" style="font-size: 1.05rem; line-height: 1.6;">
+      {{ q_atual.enunciado | formatar_enunciado(imagens=q_atual.imagens) }}
     </div>
 
     <!-- Imagem Placeholder (se houver) -->

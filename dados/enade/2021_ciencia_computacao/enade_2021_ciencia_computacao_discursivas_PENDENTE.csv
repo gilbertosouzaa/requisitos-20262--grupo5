@@ -1,0 +1,125 @@
+﻿ano,curso,numero,rotulo,componente,area,tipo,enunciado,alt_a,alt_b,alt_c,alt_d,alt_e,gabarito,padrao_resposta,anulada,origem,imagem
+2021,Ciência da Computação,101,Discursiva 1,formacao_geral,Cultura e identidade,discursiva,"TEXTO I
+Em época de censura, a própria existência da arte passa a ser questionada. Surgem debates em jornais, na rua, em casa, para discutir sua relevância. Não podemos deixar de nos perguntar como chegamos a essa estranha situação em que precisamos justificar a própria existência da arte. Ela pode ser julgada apressadamente como boa ou ruim, mas nem por isso deixa de ser arte.
+O cineasta franco-suíço Jean-Luc Godard aponta para o fato de que “a cultura é a regra; a arte é a exceção”. A arte é, dentro da cultura, o que tensiona a própria cultura para assim levá-la para outros lugares. Enquanto a cultura regula, a arte destoa e movimenta. A arte questiona, incomoda e transforma. Arte e cultura se contradizem, mas andam de mãos dadas.
+Os psicanalistas Suely Rolnik e Félix Guattari consideram que o conceito de cultura é profundamente reacionário. É uma maneira de separar atividades semióticas em esferas, às quais os homens são remetidos. Tais atividades, assim isoladas, são padronizadas para o modo de semiotização dominante. A arte, por sua vez, existe plenamente quando junta o que é separado, questiona o que é geralmente aceito, grita onde há silêncio, desorganizando e reorganizando a cultura. Quando se discutem os limites da arte, são, na verdade, os limites da nossa tolerância que estão sendo debatidos.
+SEROUSSI, B. O que faz a arte? In: OLIVIERE, C.; NATALE, E. (org.). direito, arte e liberdade. São Paulo: Edições Sesc SP, 2018. p. 26-42 (adaptado).
+
+TEXTO II
+Capítulo i
+
+Dos Direitos e Deveres Individuais e Coletivos
+Art. 5º Todos são iguais perante a lei, sem distinção de qualquer natureza, garantindo-se aos brasileiros e aos estrangeiros residentes no País a inviolabilidade do direito à vida, à liberdade, à igualdade, à segurança e à propriedade, nos termos seguintes:
+[...]
+IX - é livre a expressão da atividade intelectual, artística, científica e de comunicação, independentemente de censura ou licença.
+BRASIL. Constituição Federal do Brasil. Disponível em: https://www.senado.leg.br/atividade/const/con1988/con1988_15.12.2016/art_5_.asp. Acesso em: 2 maio 2020.
+
+Considerando as informações e os argumentos presentes nos textos I e II, discorra a respeito da relação entre arte, cultura e censura, à luz da ideia de liberdade artística garantida pela Constituição Federal de 1988. Apresente, em seu texto, duas ações educativas que podem contribuir para minimizar essas tensões e garantir a liberdade artística prevista pela lei. (valor: 10,0 pontos)
+
+2 CIÊNCIA DA
+
+COMPUTAÇÃO 3",,,,,,,,0,inep,
+2021,Ciência da Computação,102,Discursiva 2,formacao_geral,"Ciência, tecnologia e sociedade",discursiva,"TEXTO I
+Uma cidade é considerada inteligente quando: i) nela se utiliza a tecnologia para melhorar a sua
+infraestrutura e seus serviços, tornando os setores de administração, educação, saúde, segurança pública, moradia e transporte mais inteligentes, interconectados e eficientes, beneficiando toda a população;
+e ii) está comprometida com o meio ambiente e com sua herança histórica e cultural.
+AQUINO, A. L. L. et al. Cidades inteligentes, um novo paradigma da sociedade do conhecimento. Blucher Education Proceedings, v. 1, n. 1, p. 165-178, 2015 (adaptado).
+
+TEXTO II
+A evolução para uma cidade mais inteligente, mais integrada, mais inovadora pressupõe uma
+visão holística e sistêmica do espaço urbano e a integração efetiva dos vários atores e setores.
+Para tal, é necessário ir além dos investimentos em inovação tecnológica e inovar também na gestão,
+no planejamento, no modelo de governança e no desenvolvimento de políticas públicas.
+CAMPOS, C. C. et al. Cidades inteligentes e mobilidade urbana. Cadernos FGV projetos, n. 24, 2014 (adaptado).
+
+A partir do conceito de cidade inteligente exposto nos textos, faça o que se pede nos itens a seguir.
+a) Explique de que modo as cidades inteligentes podem contribuir para a melhoria das questões
+relacionadas ao desenvolvimento sustentável. (valor: 5,0 pontos)
+b) Apresente uma proposta de intervenção urbana que pode gerar impacto social e contribuir para a
+melhoria da vida em comunidade. (valor: 5,0 pontos)
+
+4 CIÊNCIA DA",,,,,,,,0,inep,
+2021,Ciência da Computação,103,Discursiva 3,especifico,Lógica e Matemática Discreta,discursiva,"Um corpo de conhecimento representado na lógica proposicional utiliza os conectivos lógicos de implicação ( → ) que representa o condicional, conjunção ( ∧ ) que representa o operador lógico AND, a disjunção ( ∨ ) que representa o operador lógico OR e a negação ( ¬ ) que representa o operador lógico NOT. Seja P o seguinte conjunto de fórmulas da lógica proposicional:
+1. a → ¬ b
+2. b ∧ a
+3. ¬ b ∨ b
+
+seja Q o seguinte conjunto de fórmulas da lógica proposicional:
+4. a ∨ b
+5. b → a
+
+e seja R a fórmula
+6. ¬ b → a
+Veja a tabela-verdade para estas fórmulas.
+
+a | b | (1) a → ¬b | (2) b ∧ a | (3) ¬b ∨ b | (4) a ∨ b | (5) b → a | (6) ¬b → a
+F | F | V | F | V | F | V | F
+F | V | V | F | V | V | F | V
+V | F | V | F | V | V | V | V
+V | V | F | V | V | V | V | V
+
+Sabe-se que cada linha da tabela-verdade corresponde a uma atribuição de valores-verdade para os símbolos proposicionais (a e b) e cada coluna corresponde à avaliação da fórmula para esta atribuição. Algumas definições:
+(i) Uma fórmula é uma tautologia se e somente se, para toda atribuição de valores-verdade, sua avaliação é verdadeira.
+(ii) Uma atribuição de valores-verdade satisfaz a um conjunto de fórmulas se e somente se, para toda fórmula no conjunto, a avaliação é verdadeira.
+(iii) Um conjunto de fórmulas é satisfazível se e somente se existe uma atribuição de valores-verdade que satisfaz o conjunto. Em caso contrário, ele é insatisfazível.
+(iv) Uma fórmula é uma consequência lógica de um conjunto de fórmulas se e somente se, para toda atribuição de valores-verdade, se a atribuição satisfaz o conjunto então satisfaz a fórmula.
+
+Com base nas informações apresentadas, responda os itens a seguir.
+a) Há alguma tautologia nas fórmulas 1 a 6? Justifique sua resposta. (valor: 2,5 pontos)
+b) Há algum conjunto (P ou Q) satisfazível? Justifique sua resposta. (valor: 2,5 pontos)
+c) Há algum conjunto (P ou Q) insatisfazível? Justifique sua resposta. (valor: 2,5 pontos)
+d) A fórmula 6 é consequência lógica de Q? Justifique sua resposta. (valor: 2,5 pontos)",,,,,,,,0,inep,
+2021,Ciência da Computação,104,Discursiva 4,especifico,Sistemas Digitais,discursiva,"A soma de dois números binários é feita bit a bit, começando da direita (menos significativo) para a esquerda (mais significativo), passando o transporte, vai um (do inglês, carry out, representado na figura como Cout), para o bit seguinte como vem um (do inglês, carry in, representado na figura como Cin). Uma forma simples de implementar um somador de N bits é implementar N somadores elementares de 1 bit. Cada somador de um bit tem as entradas A, B e carry in (Cin) e as saídas Soma (S) e carry out (Cout).
+DELGADO, J.; RIBEIRO, C. Arquitetura de Computadores. Rio de Janeiro: LTC, 2009 (adaptado).
+
+Nesse contexto, considere a figura a seguir.
+
+[FIGURA: somador completo de 1 bit]
+
+Com base no somador completo de 1-bit apresentado na figura, descreva sua tabela verdade e o diagrama do seu circuito lógico. (valor: 10,0 pontos)",,,,,,,,0,inep,2021_CC_discursiva_04.png
+2021,Ciência da Computação,105,Discursiva 5,especifico,Estruturas de Dados,discursiva,"Um heap binário é um arranjo que pode ser visualizado como uma árvore binária, sendo que cada nó da árvore corresponde a um elemento do arranjo, como pode ser observado na figura a seguir.
+
+[FIGURA: arranjo e árvore do heap]
+
+Percebe-se que existem dois tipos de heaps:
+heaps máximo e heaps mínimo. O heap máximo é uma estrutura de dados que possibilita a consulta ou extração de forma eficiente do maior elemento de uma coleção. A propriedade de heap máximo especifica que um nó filho (no código calculado pelas funções left e right) tem sempre armazenado um valor menor ou igual ao seu pai.
+CORMEN, T. H.; LEISERSON, C. E.; RIVEST, R. L.; STEIN, C. Introduction to Algorithms. 3. ed. MIT Press and McGraw-Hill. p. 131-161, 2009 (adaptado).
+
+Considerando a implementação a seguir, o heapify é uma função auxiliar para reorganizar o arranjo (garantindo a propriedade de heap máximo em uma determinada posição do arranjo) e buildHeap é uma função que usa heapify para reorganizar todas as posições do arranjo (garantindo a propriedade de heap máximo para todos os elementos).
+```
+ int left(int i) { return (2 * i + 1); }
+ int right(int i) { return (2 * i + 2); }
+ /* a - arranjo, n - número de elementos, i - posição do elemento que deve ser
+ colocado em propriedade de heap */
+ void heapify (int *a, int n, int i)
+ {
+     int e, d, max, aux;
+
+    e = left(i);
+    d = right(i);
+    if (e < n && a[e] > a[i])
+       max = e;
+    else
+       max = i;
+    if (d < n && a[d] > a[max])
+       max = d;
+    if (max != i)
+    {
+       aux = a[i];
+       a[i] = a[max];
+       a[max] = aux;
+       heapify(a, n, max);
+    }
+ }
+ /* a - arranjo, n - número de elementos */
+ void buildHeap(int *a, int n)
+ {
+     int i;
+     for (i = (n-1)/2; i >= 0; i--)
+        heapify(a, n, i);
+}
+```
+
+De acordo com as informações apresentadas, faça o que se pede nos itens a seguir.
+a) Como ficará o arranjo int a[ ] = {2, 5, 8 ,13, 21, 1, 3, 34} após a execução da função buildHeap(a, 8). (valor: 5,0 pontos)
+b) Apresente a complexidade de tempo no pior caso para a função heapify, use a notação O ou Θ. (valor: 5,0 pontos)",,,,,,,,0,inep,2021_CC_discursiva_05.png

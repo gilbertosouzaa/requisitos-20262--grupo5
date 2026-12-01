@@ -258,16 +258,24 @@ document.addEventListener('DOMContentLoaded', () => {
     ordemAtual = q.ordem;
 
     // Cabeçalho da questão
+    const qTituloRotulo = document.getElementById('q-titulo-rotulo');
+    if (qTituloRotulo) qTituloRotulo.textContent = q.titulo_exibicao || `Questão ${q.numero}`;
     if (qOrdem) qOrdem.textContent = q.ordem;
-    if (qOrdemCompact) qOrdemCompact.textContent = `Questão ${q.ordem}/${totalQuestoes}`;
+    if (qOrdemCompact) qOrdemCompact.textContent = `${q.titulo_exibicao || ('Questão ' + q.ordem)} · ${q.ordem}/${totalQuestoes}`;
     if (qSubtitulo) {
       const compNome = q.componente === 'formacao_geral' ? 'Formação Geral' : 'Componente Específico';
       const tipoNome = q.tipo === 'objetiva' ? 'Objetiva' : 'Discursiva';
       qSubtitulo.textContent = `${compNome} · ${q.area} · ${tipoNome}`;
     }
 
-    // Enunciado e imagem
-    if (qEnunciado) qEnunciado.textContent = q.enunciado;
+    // Enunciado e imagem (enunciado_html já vem escapado e formatado pelo servidor)
+    if (qEnunciado) {
+      if (q.enunciado_html) {
+        qEnunciado.innerHTML = q.enunciado_html;
+      } else {
+        qEnunciado.textContent = q.enunciado;
+      }
+    }
     if (qImagemContainer && qImagemTexto) {
       if (q.imagem_placeholder && q.imagem_placeholder.trim()) {
         qImagemTexto.textContent = q.imagem_placeholder;
